@@ -19,21 +19,16 @@
 <body>
 
   <header class="barra">
-    <div class="barra__contenido">
-      <a href="#inicio" class="barra__marca" aria-label="by koko, inicio">
-        <img src="assets/logo-blanco.png" alt="" width="54" height="47">
-      </a>
-      <nav class="barra__nav" aria-label="Secciones">
-        <a href="#menu">Menú</a>
-        <a href="#tamanos">Tamaños</a>
-        <a href="#cotizar">Cotizar</a>
-        <a href="#contacto">Contacto</a>
-      </nav>
-      <a class="barra__wa js-wa" href="https://wa.me/522721385928" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icono-wa"/></svg>
-      </a>
-    </div>
+    <nav class="barra__nav" aria-label="Secciones">
+      <a href="#inicio">Inicio</a>
+      <a href="#menu">Menú</a>
+      <a href="#tamanos">Tamaños</a>
+      <a href="#cotizar">Cotizar</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
   </header>
+
+  <div class="pausa js-pausa" hidden></div>
 
   <main>
     <!-- PORTADA -->
@@ -41,7 +36,6 @@
       <div class="portada__papel">
         <img class="portada__logo" src="assets/logo.png" alt="by koko" width="720" height="626">
         <div class="portada__texto">
-          <p class="portada__lema">Repostería artesanal hecha a mano, por encargo.</p>
           <nav class="circulos" aria-label="Accesos rápidos">
             <a class="circulo" href="#menu">Menú</a>
             <a class="circulo" href="#tamanos">Tamaños</a>
@@ -55,7 +49,10 @@
         <ul class="horario__lista js-horarios"></ul>
       </div>
 
-      <p class="aviso js-anticipacion"></p>
+      <div class="avisos">
+        <p class="aviso js-anticipacion"></p>
+        <p class="aviso js-anticipo"></p>
+      </div>
     </section>
 
     <!-- MENÚ -->
@@ -73,7 +70,7 @@
         <h2 class="seccion__titulo">Guía de tamaños</h2>
         <p class="seccion__intro">Medidas reales de diámetro para pasteles y mostachón. Los círculos están dibujados a escala entre sí.</p>
         <div class="tamanos js-tamanos"></div>
-        <p class="tamanos__nota">Galletas: preguntar por tamaños y presentaciones disponibles.</p>
+        <p class="tamanos__nota">Galletas: se venden en una sola presentación (por confirmar).</p>
       </div>
     </section>
 
@@ -81,14 +78,36 @@
     <section id="cotizar" class="seccion seccion--azul">
       <div class="seccion__contenido cotizar">
         <h2 class="seccion__titulo">Cotizar</h2>
-        <div class="cotizar__tarjeta">
-          <p class="cotizar__proximamente">Próximamente podrás cotizar directamente desde aquí. Por lo mientras, mándanos mensaje para cotizar tu pedido.</p>
-          <p class="cotizar__anticipacion js-anticipacion"></p>
-          <a class="boton boton--rojo js-wa" href="https://wa.me/522721385928" target="_blank" rel="noopener">
+        <form class="cotizar__tarjeta js-cotizador" novalidate>
+          <p class="cotizar__pausa js-pausa-cotizar" hidden></p>
+
+          <fieldset class="cotizar__paso">
+            <legend><span class="cotizar__num">1</span> Elige tu postre</legend>
+            <div class="opciones js-opciones-postre"></div>
+          </fieldset>
+
+          <fieldset class="cotizar__paso">
+            <legend><span class="cotizar__num">2</span> Elige el tamaño</legend>
+            <div class="opciones js-opciones-tamano">
+              <p class="opciones__vacio">Primero elige un postre.</p>
+            </div>
+          </fieldset>
+
+          <div class="cotizar__vista">
+            <span class="cotizar__vista-etiqueta">Tu mensaje</span>
+            <p class="cotizar__mensaje js-mensaje">Hola, me gustaría cotizar…</p>
+          </div>
+
+          <a class="boton boton--rojo boton--ancho js-enviar" href="#" target="_blank" rel="noopener" aria-disabled="true">
             <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icono-wa"/></svg>
-            Cotizar por WhatsApp
+            Enviar por WhatsApp
           </a>
-        </div>
+
+          <ul class="cotizar__avisos">
+            <li class="js-anticipacion"></li>
+            <li class="js-anticipo"></li>
+          </ul>
+        </form>
       </div>
     </section>
   </main>

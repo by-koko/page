@@ -38,26 +38,25 @@ h1, h2, h3 { font-family: var(--serif-titulo); line-height: 1.15; margin: 0; }
   color: var(--blanco);
   box-shadow: 0 2px 0 rgba(0,0,0,.08);
 }
-.barra__contenido {
+.barra__nav {
   max-width: 1120px; margin: 0 auto;
-  display: flex; align-items: center; gap: 24px;
-  padding: 10px 20px; min-height: 64px;
+  display: flex; justify-content: center; gap: 40px;
+  padding: 0 20px;
 }
-.barra__marca img { width: 54px; height: auto; }
-.barra__nav { display: flex; gap: 26px; margin-left: auto; }
 .barra__nav a {
-  text-decoration: none; font-size: 16px; letter-spacing: .02em;
-  padding: 6px 0; border-bottom: 2px solid transparent;
+  text-decoration: none; font-size: 17px; letter-spacing: .02em;
+  padding: 18px 0 16px; border-bottom: 3px solid transparent;
 }
 .barra__nav a:hover, .barra__nav a:focus-visible { border-bottom-color: var(--rojo); }
-.barra__wa {
-  display: grid; place-items: center;
-  width: 42px; height: 42px; border-radius: 50%;
-  border: 2px solid var(--blanco); color: var(--blanco);
-  transition: background .2s, color .2s;
+
+/* ---------- Banda de pausa de pedidos ---------- */
+.pausa {
+  background: var(--crema); color: var(--azul);
+  text-align: center; padding: 12px 20px;
+  font-family: var(--serif-titulo); font-weight: 600; font-size: 16.5px;
+  border-bottom: 3px solid var(--rojo);
 }
-.barra__wa:hover { background: var(--blanco); color: var(--azul); }
-.barra__wa svg { width: 22px; height: 22px; }
+.pausa--activa { background: var(--rojo); color: var(--blanco); border-bottom-color: var(--rojo-oscuro); }
 
 /* ---------- Portada ---------- */
 .portada {
@@ -77,12 +76,7 @@ h1, h2, h3 { font-family: var(--serif-titulo); line-height: 1.15; margin: 0; }
   gap: 48px; align-items: center;
 }
 .portada__logo { width: 100%; height: auto; }
-.portada__lema {
-  font-family: var(--serif-titulo); font-style: italic; font-weight: 500;
-  font-size: clamp(20px, 2.4vw, 26px); color: var(--azul);
-  margin: 0 0 28px;
-}
-.circulos { display: flex; flex-wrap: wrap; gap: 22px; }
+.circulos { display: flex; flex-wrap: wrap; gap: 22px; justify-content: center; }
 .circulo {
   width: 140px; height: 140px; border-radius: 50%;
   display: grid; place-items: center;
@@ -107,8 +101,9 @@ h1, h2, h3 { font-family: var(--serif-titulo); line-height: 1.15; margin: 0; }
 .horario__lista { list-style: none; margin: 0; padding: 0; font-size: 19px; }
 .horario__lista strong { font-weight: 600; }
 
+.avisos { margin-top: 22px; display: grid; gap: 6px; }
 .aviso {
-  margin: 22px 0 0; text-align: center; color: var(--blanco);
+  margin: 0; text-align: center; color: var(--blanco);
   font-family: var(--serif-titulo); font-style: italic; font-size: 19px;
 }
 
@@ -213,17 +208,72 @@ h1, h2, h3 { font-family: var(--serif-titulo); line-height: 1.15; margin: 0; }
 }
 
 /* ---------- Cotizar ---------- */
-.cotizar { text-align: center; }
+.cotizar .seccion__titulo { text-align: center; }
 .cotizar__tarjeta {
-  max-width: 680px; margin: 20px auto 0;
+  max-width: 760px; margin: 20px auto 0;
   background: var(--crema); color: var(--tinta);
-  border-radius: var(--radio); padding: 40px 36px;
+  border-radius: var(--radio); padding: 36px 36px 32px;
   border: 6px solid var(--rojo);
 }
-.cotizar__proximamente { font-size: 20px; margin: 0 0 18px; }
-.cotizar__anticipacion {
-  margin: 0 0 28px; color: var(--rojo-oscuro);
-  font-family: var(--serif-titulo); font-style: italic; font-weight: 600; font-size: 18px;
+.cotizar__pausa {
+  margin: 0 0 24px; padding: 14px 16px; border-radius: 12px;
+  background: var(--rojo); color: var(--blanco);
+  font-family: var(--serif-titulo); font-weight: 600; text-align: center;
+}
+.cotizar__tarjeta--pausa .cotizar__paso,
+.cotizar__tarjeta--pausa .cotizar__vista { opacity: .5; }
+.cotizar__paso { border: 0; margin: 0 0 26px; padding: 0; min-width: 0; }
+.cotizar__paso legend {
+  display: flex; align-items: center; gap: 10px; padding: 0; margin-bottom: 12px;
+  font-family: var(--serif-titulo); font-weight: 800; font-size: 21px; color: var(--azul);
+}
+.cotizar__num {
+  width: 30px; height: 30px; border-radius: 50%; flex: none;
+  display: grid; place-items: center;
+  background: var(--azul); color: var(--blanco); font-size: 16px;
+}
+
+.opciones {
+  display: grid; gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr));
+  border-radius: 14px;
+}
+.opciones__vacio { margin: 0; color: var(--tinta-suave); font-style: italic; }
+.opciones--falta { animation: falta .5s; }
+@keyframes falta {
+  0%, 100% { transform: translateX(0); box-shadow: none; }
+  25% { transform: translateX(-6px); box-shadow: 0 0 0 3px var(--rojo); }
+  75% { transform: translateX(6px); box-shadow: 0 0 0 3px var(--rojo); }
+}
+.opcion { position: relative; cursor: pointer; display: block; }
+.opcion input { position: absolute; opacity: 0; pointer-events: none; }
+.opcion__caja {
+  display: flex; flex-direction: column; justify-content: center; height: 100%;
+  padding: 12px 16px; border-radius: 12px;
+  background: var(--blanco); border: 2px solid var(--crema-2);
+  transition: border-color .15s, background .15s;
+}
+.opcion__titulo { font-weight: 600; line-height: 1.3; }
+.opcion__detalle { font-size: 14px; color: var(--tinta-suave); line-height: 1.35; }
+.opcion:hover .opcion__caja { border-color: var(--rojo); }
+.opcion input:focus-visible + .opcion__caja { outline: 3px solid var(--rojo); outline-offset: 2px; }
+.opcion input:checked + .opcion__caja { background: var(--azul); border-color: var(--azul); color: var(--blanco); }
+.opcion input:checked + .opcion__caja .opcion__detalle { color: rgba(255,255,255,.8); }
+.opcion--off { cursor: not-allowed; }
+.opcion--off .opcion__caja { opacity: .55; }
+.opcion--off:hover .opcion__caja { border-color: var(--crema-2); }
+
+.cotizar__vista {
+  margin: 4px 0 20px; padding: 16px 18px; border-radius: 12px;
+  background: var(--blanco); border-left: 5px solid #25d366;
+}
+.cotizar__vista-etiqueta { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--tinta-suave); }
+.cotizar__mensaje { margin: 4px 0 0; font-size: 18px; }
+.boton--ancho { width: 100%; justify-content: center; }
+.cotizar__avisos {
+  margin: 22px 0 0; padding: 0; list-style: none;
+  color: var(--rojo-oscuro); font-family: var(--serif-titulo); font-style: italic; font-weight: 600;
+  font-size: 16.5px; text-align: center; display: grid; gap: 6px;
 }
 
 /* ---------- Pie ---------- */
@@ -259,16 +309,10 @@ h1, h2, h3 { font-family: var(--serif-titulo); line-height: 1.15; margin: 0; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 820px) {
-  html { scroll-padding-top: 112px; }
-  .barra__contenido { flex-wrap: wrap; gap: 4px 16px; padding: 8px 16px 0; }
-  .barra__marca img { width: 44px; }
-  .barra__wa { margin-left: auto; width: 38px; height: 38px; }
-  .barra__nav {
-    order: 3; width: 100%; margin: 0;
-    justify-content: space-between; gap: 8px;
-    border-top: 1px solid rgba(255,255,255,.15);
-  }
-  .barra__nav a { padding: 10px 2px; font-size: 15px; }
+  html { scroll-padding-top: 56px; }
+  .barra__nav { justify-content: space-between; gap: 8px; padding: 0 16px; }
+  .barra__nav a { padding: 14px 2px 12px; font-size: 15px; }
+  .pausa { font-size: 15px; padding: 10px 16px; }
   .portada { padding: 16px 16px 32px; }
   .portada__papel { grid-template-columns: 1fr; padding: 32px 24px 40px; gap: 28px; text-align: center; }
   .portada__logo { max-width: 240px; margin: 0 auto; }
@@ -301,13 +345,15 @@ h1, h2, h3 { font-family: var(--serif-titulo); line-height: 1.15; margin: 0; }
   .tamano__nombre { font-size: 19px; }
   .tamano__personas { font-size: 14.5px; }
   .cotizar__tarjeta { padding: 24px 16px; border-width: 4px; }
-  .cotizar__proximamente { font-size: 18px; }
+  .cotizar__paso legend { font-size: 19px; }
+  .cotizar__mensaje { font-size: 16.5px; }
   .boton { padding: 13px 20px; font-size: 16px; }
   .pie__wa { font-size: 22px; }
 }
 
 @media (max-width: 360px) {
-  .barra__nav a { font-size: 14px; }
+  .barra__nav { padding: 0 10px; gap: 4px; }
+  .barra__nav a { font-size: 13.5px; }
   .circulos { gap: 6px; }
   .circulo { width: 78px; height: 78px; font-size: 14.5px; }
 }

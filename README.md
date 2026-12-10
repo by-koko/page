@@ -9,6 +9,8 @@ Todo el contenido vive en **`js/datos.js`**: productos, disponibilidad, tamaños
 - **Marcar como agotado:** cambia `disponible: true` a `disponible: false`.
 - **Agregar un producto:** copia un bloque `{ ... }` de `productos` y cambia sus datos.
 - **Poner foto:** sube la imagen a `assets/` y escribe su ruta en `imagen` (ej. `"assets/red-velvet.jpg"`).
+- **Presentación de galletas:** cuando se confirme, cambia `presentaciones` y `notaTamanos` del producto Galletas.
+- **Pausa de pedidos:** el bloque `pausa` define la fecha límite y la de reanudación. La página cambia sola: antes avisa la fecha límite, durante la pausa desactiva el cotizador y después el aviso desaparece. Para quitarla, pon `pausa: null`.
 
 ## Estructura
 
