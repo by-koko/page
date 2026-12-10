@@ -51,3 +51,9 @@
 - **Horarios de atención:** debe mostrarse visiblemente en la portada:
   - Lunes a Viernes: 10:00 AM a 6:00 PM
   - Sábado y Domingo: 11:00 AM a 5:00 PM
+
+---
+
+## Notas técnicas
+
+- **Caché:** al modificar `css/estilos.css`, `js/app.js` o `js/datos.js`, actualizar el parámetro `?v=AAAAMMDD` de esas tres referencias en `index.html` (GitHub Pages cachea ~10 min).

@@ -210,6 +210,28 @@
     });
   }
 
+  /* ---------- Botón "volver arriba": visible al salir de la portada ---------- */
+  var subir = one(".js-subir"), portada = one("#inicio");
+  if (subir && portada) {
+    var mostrar = function (si) {
+      subir.classList.toggle("subir--visible", si);
+      subir.tabIndex = si ? 0 : -1;
+    };
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entradas) {
+        mostrar(!entradas[0].isIntersecting);
+      }).observe(portada);
+    } else {
+      window.addEventListener("scroll", function () {
+        mostrar(portada.getBoundingClientRect().bottom < 0);
+      }, { passive: true });
+    }
+    subir.addEventListener("click", function () {
+      var reducir = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reducir ? "auto" : "smooth" });
+    });
+  }
+
   /* ---------- Guía visual de tamaños (círculos a escala) ---------- */
   var guia = one(".js-tamanos");
   if (guia) {
