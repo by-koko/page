@@ -21,12 +21,21 @@
 ## Reglas de negocio
 
 ### Arquitectura y despliegue
-- El sitio debe ser 100% estático (HTML/CSS/JS o framework compilable a estáticos) compatible con **GitHub Pages**.
-- Toda la información del menú, tamaños y estados de disponibilidad debe centralizarse en una estructura de datos limpia en el código (por ejemplo, un archivo `menu.json` o `products.js`) para facilitar que el admin agregue o edite productos sin tocar la maquetación.
+- El sitio debe ser 100% estático (HTML/CSS/JS sin compilación) y se publica con **GitHub Pages** desde la rama `main`, carpeta raíz: https://by-koko.github.io/page/
+- Toda la información del menú, tamaños, disponibilidad, avisos, horarios y WhatsApp se centraliza en **`js/datos.js`** para que el admin edite contenido sin tocar la maquetación. `js/app.js` solo dibuja la página a partir de esos datos.
 
 ### Roles y permisos
 - **Cliente final (público):** acceso de solo lectura al catálogo, guía de tamaños, horarios y enlaces de contacto. No requiere registro ni inicio de sesión.
 - **Dueña / Admin:** único rol autorizado para agregar productos, modificar sabores, actualizar tamaños o cambiar estados de disponibilidad mediante edición directa en el repositorio/código fuente.
+
+### Navegación y diseño
+- **Sin encabezado/barra de secciones.** La portada concentra la navegación con tres botones circulares rojos: **Menú**, **Tamaños** y **Cotizar**.
+- Al salir de la portada aparece un **botón flotante rojo con flecha** (arriba del botón de WhatsApp) que regresa al inicio con desplazamiento suave.
+- **Botón flotante de WhatsApp** siempre visible en la esquina inferior derecha.
+- La portada **no lleva lema ni párrafos de texto**: solo logo, círculos, horario y una nota breve de anticipación.
+- Colores de marca (tomados de la página anterior): azul marino `#1e348a`, rojo `#e4233a`, crema `#f7f1e3`. Logo con texto azul y cacao rojo.
+- El sitio debe ser **completamente responsivo** (desde 320 px de ancho hasta escritorio).
+- Textos: usar "sobre pedido" en lugar de "por encargo".
 
 ### Catálogo de productos y tamaños
 - El catálogo inicial consta de **4 productos**:
@@ -39,21 +48,44 @@
   - **Chico (21 cm):** 8 a 10 personas.
   - **Mediano (24.5 cm):** 14 a 16 personas.
   - **Grande (27 cm):** 20 a 24 personas.
-- **Excepción para Galletas:** al no manejarse por diámetro de molde estándar, su ficha debe mostrar la leyenda *"Preguntar por tamaños y presentaciones disponibles"* en lugar de la tabla de centímetros.
-- **Disponibilidad:** cada producto debe contar con una bandera booleana en el código (ej. `disponible: true/false`) para poder marcarlo visualmente como *"Agotado temporalmente"* sin eliminarlo del catálogo.
+- La sección **Tamaños** muestra los cuatro diámetros como círculos dibujados a escala entre sí.
+- **Excepción para Galletas:** no usan la tabla de centímetros. Se venden en **una sola presentación, aún por confirmar**; en el sitio aparece como *"Presentación única"* (por confirmar) hasta que by koko la defina.
+- **Disponibilidad:** cada producto tiene la bandera `disponible: true/false`. Si es `false` se marca como *"Agotado temporalmente"* sin eliminarlo del catálogo y no se puede elegir en el cotizador.
 
 ### Flujo de cotización y contacto
-- La sección/botón **"Cotizar"** no calculará precios automáticamente en esta versión; debe mostrar un aviso claro indicando: *"Próximamente podrás cotizar directamente desde aquí. Por lo mientras, mándanos mensaje para cotizar tu pedido"*.
-- Todos los llamados a la acción (botones de cotizar e ícono de WhatsApp) deben redirigir mediante enlace directo (`https://wa.me/522721385928`) con un mensaje predeterminado opcional (ej. *"Hola by koko, me gustaría cotizar un pedido..."*).
+- El **cotizador** permite elegir **postre** y **tamaño** (o presentación) y arma el mensaje de WhatsApp con una vista previa antes de enviarlo:
+  - *"Hola, me gustaría cotizar un Pastel Red Velvet tamaño Chico (21 cm, 8 a 10 personas)."*
+  - *"Hola, me gustaría cotizar unas Galletas en presentación única."*
+- El botón **Cotizar** de cada producto del menú lleva al cotizador con ese postre ya seleccionado.
+- Todos los mensajes de WhatsApp empiezan con **"Hola, …"** (no "Hola by koko"). Mensaje general: *"Hola, me gustaría cotizar un pedido..."*.
+- Todos los enlaces usan `https://wa.me/522721385928?text=...`.
+- Aún **no** se muestran precios (ver Pendientes).
 
 ### Avisos operativos (informativos)
-- **Anticipación mínima:** debe mostrarse de forma visible en la portada y en la vista de cotización el aviso: *"Todos los pedidos se realizan con mínimo 36 horas de anticipación"*.
-- **Horarios de atención:** debe mostrarse visiblemente en la portada:
+- Los avisos se muestran de forma **breve y visual**, no como párrafos largos ni franjas llamativas:
+  - **Portada:** solo una nota corta dentro del recuadro de horario: *"Pedidos con mínimo 36 horas de anticipación"*.
+  - **Cotizar:** tarjetas cortas con ícono arriba del formulario.
+- **Anticipación mínima:** pedidos con mínimo **36 horas** de anticipación.
+- **Anticipo:** se requiere un **50% de anticipo**; el resto se liquida en la entrega.
+- **Pausa de entregas de fin de año:** se siguen **recibiendo pedidos**, pero **no hay entregas del 24 de diciembre (después de las 4:00 PM) al 2 de enero**; las entregas se reanudan el **3 de enero de 2027**. El aviso desaparece solo al llegar el 3 de enero (`pausaEntregas.fin`).
+- **Horarios de atención:** visibles en la portada y en el pie de página:
   - Lunes a Viernes: 10:00 AM a 6:00 PM
   - Sábado y Domingo: 11:00 AM a 5:00 PM
 
 ---
 
+## Pendientes
+
+- **Precios:** by koko enviará los precios. Se mostrarán **precios exactos por postre y tamaño** en el cotizador (agregar `precios` por producto en `js/datos.js`), junto con el cálculo del 50% de anticipo.
+- **Galletas:** confirmar el tipo de presentación.
+- **Contenido real:** descripciones de los postres (las actuales son de ejemplo) y fotos de producto (`assets/`, campo `imagen`).
+
+---
+
 ## Notas técnicas
 
-- **Caché:** al modificar `css/estilos.css`, `js/app.js` o `js/datos.js`, actualizar el parámetro `?v=AAAAMMDD` de esas tres referencias en `index.html` (GitHub Pages cachea ~10 min).
+- **Estructura:** `index.html`, `css/estilos.css`, `js/datos.js` (contenido), `js/app.js` (lógica), `assets/` (logos, favicon, fotos).
+- **Caché:** GitHub Pages cachea ~10 min. Al modificar `css/estilos.css`, `js/app.js` o `js/datos.js`, actualizar el parámetro `?v=...` de esas tres referencias en `index.html` (y el ejemplo del `README.md`).
+- **Fechas:** las fechas en `js/datos.js` van en hora del centro de México (`-06:00`).
+- La imagen de referencia de la página anterior (`WhatsApp Image*.jpeg`) está en `.gitignore` y no se publica.
+- **Mantener este archivo al día:** cada cambio de reglas o diseño pedido por by koko se refleja aquí siguiendo este mismo formato.
