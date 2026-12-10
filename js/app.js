@@ -18,29 +18,37 @@
     return "https://wa.me/" + D.whatsapp.numero + "?text=" + encodeURIComponent(mensaje || D.whatsapp.mensaje);
   }
 
-  /* ---------- Estado de pausa de pedidos ---------- */
-  var estadoPausa = null; // null | "antes" | "durante"
-  if (D.pausa) {
-    var ahora = Date.now();
-    var ini = Date.parse(D.pausa.inicio), fin = Date.parse(D.pausa.fin);
-    if (ahora < ini) estadoPausa = "antes";
-    else if (ahora < fin) estadoPausa = "durante";
+  /* ---------- Avisos clave (arriba del cotizador) ---------- */
+  var ICONOS = {
+    reloj: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    anticipo: '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M9 15l6-6"/><circle cx="9.5" cy="9.5" r=".6"/><circle cx="14.5" cy="14.5" r=".6"/>',
+    calendario: '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  };
+  var avisos = (D.avisos || []).slice();
+  if (D.pausaEntregas && Date.now() < Date.parse(D.pausaEntregas.fin)) avisos.push(D.pausaEntregas);
+
+  var claves = one(".js-claves");
+  if (claves) {
+    avisos.forEach(function (a) {
+      var li = el("li", "clave");
+      var ic = el("span", "clave__icono");
+      ic.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + (ICONOS[a.icono] || ICONOS.reloj) + "</svg>";
+      li.appendChild(ic);
+      var tx = el("span", "clave__texto");
+      tx.appendChild(el("strong", "clave__titulo", a.titulo));
+      if (a.detalle) tx.appendChild(el("span", "clave__detalle", a.detalle));
+      li.appendChild(tx);
+      claves.appendChild(li);
+    });
   }
-  var enPausa = estadoPausa === "durante";
-  if (estadoPausa) {
-    var txt = estadoPausa === "antes" ? D.pausa.avisoAntes : D.pausa.avisoDurante;
-    var banda = one(".js-pausa");
-    banda.textContent = txt;
-    banda.hidden = false;
-    if (enPausa) banda.classList.add("pausa--activa");
-  }
+  var notaPortada = avisos.filter(function (a) { return a.portada; })[0];
+  all(".js-nota-portada").forEach(function (p) {
+    if (notaPortada) p.textContent = notaPortada.portada; else p.hidden = true;
+  });
 
   /* ---------- Textos generales ---------- */
-  var msgGeneral = enPausa ? "Hola, tengo una pregunta..." : D.whatsapp.mensaje;
-  all(".js-wa").forEach(function (a) { a.href = waLink(msgGeneral); });
+  all(".js-wa").forEach(function (a) { a.href = waLink(); });
   all(".js-numero").forEach(function (s) { s.textContent = D.whatsapp.numeroVisible; });
-  all(".js-anticipacion").forEach(function (p) { p.textContent = D.anticipacion; });
-  all(".js-anticipo").forEach(function (p) { p.textContent = D.anticipo; });
   all(".js-anio").forEach(function (s) { s.textContent = new Date().getFullYear(); });
 
   all(".js-horarios").forEach(function (ul) {
@@ -95,7 +103,7 @@
 
   function actualizarMensaje() {
     var p = sel.producto, o = sel.opcion;
-    var listo = !!(p && o) && !enPausa;
+    var listo = !!(p && o);
     var msg = "Hola, me gustaría cotizar";
     if (p) msg += " " + (p.articulo ? p.articulo + " " : "") + p.nombre;
     if (o) msg += " " + o.mensaje;
@@ -112,7 +120,7 @@
     sel.opcion = null;
     var ops = opcionesDe(sel.producto);
     ops.forEach(function (o, i) {
-      boxTamano.appendChild(radio("tamano", i, o.titulo, o.detalle, enPausa, function () {
+      boxTamano.appendChild(radio("tamano", i, o.titulo, o.detalle, false, function () {
         sel.opcion = o; actualizarMensaje();
       }));
     });
@@ -132,25 +140,17 @@
     D.productos.forEach(function (p, i) {
       boxPostre.appendChild(radio("postre", i, p.nombre,
         p.disponible ? "" : "Agotado temporalmente",
-        !p.disponible || enPausa,
+        !p.disponible,
         function () { elegirProducto(i); }));
     });
-    if (enPausa) {
-      var aviso = one(".js-pausa-cotizar");
-      aviso.textContent = D.pausa.avisoDurante;
-      aviso.hidden = false;
-      form.classList.add("cotizar__tarjeta--pausa");
-    }
     form.addEventListener("submit", function (e) { e.preventDefault(); });
     enviar.addEventListener("click", function (e) {
       if (enviar.getAttribute("aria-disabled") === "true") {
         e.preventDefault();
-        if (!enPausa) {
-          var falta = !sel.producto ? boxPostre : boxTamano;
-          falta.classList.remove("opciones--falta");
-          void falta.offsetWidth;
-          falta.classList.add("opciones--falta");
-        }
+        var falta = !sel.producto ? boxPostre : boxTamano;
+        falta.classList.remove("opciones--falta");
+        void falta.offsetWidth;
+        falta.classList.add("opciones--falta");
       }
     });
     actualizarMensaje();
@@ -193,8 +193,6 @@
 
       if (!p.disponible) {
         cuerpo.appendChild(el("span", "boton boton--apagado boton--chico", "Agotado temporalmente"));
-      } else if (enPausa) {
-        cuerpo.appendChild(el("span", "boton boton--apagado boton--chico", "Pedidos en pausa"));
       } else {
         var btn = el("a", "boton boton--rojo boton--chico", "Cotizar");
         btn.href = "#cotizar";

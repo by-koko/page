@@ -20,19 +20,31 @@ window.BYKOKO = {
     mensaje: "Hola, me gustaría cotizar un pedido...",
   },
 
-  anticipacion: "Todos los pedidos se realizan con mínimo 36 horas de anticipación",
-  anticipo: "Se requiere un anticipo del 50% para confirmar tu pedido; el resto se liquida en la entrega.",
+  /* Avisos clave: se muestran como tarjetas cortas arriba del cotizador.
+     "icono" puede ser: reloj, anticipo, calendario.
+     El primero también aparece como nota breve en la portada ("portada"). */
+  avisos: [
+    {
+      icono: "reloj",
+      titulo: "36 h de anticipación",
+      detalle: "Haz tu pedido con al menos 36 horas.",
+      portada: "Pedidos con mínimo 36 horas de anticipación",
+    },
+    {
+      icono: "anticipo",
+      titulo: "50% de anticipo",
+      detalle: "El resto se paga al recibir tu pedido.",
+    },
+  ],
 
-  /* Pausa de pedidos (temporada). Fechas en hora del centro de México (-06:00).
-     - Antes de "inicio": se avisa la fecha límite.
-     - Entre "inicio" y "fin": el cotizador se desactiva y se avisa cuándo se reanuda.
-     - Después de "fin": el aviso desaparece solo.
-     Para quitarla por completo, cambia a:  pausa: null,                        */
-  pausa: {
-    inicio: "2026-12-24T16:00:00-06:00",
+  /* Pausa de ENTREGAS (los pedidos se siguen recibiendo).
+     Se muestra como un aviso más hasta la fecha "fin" y luego desaparece sola.
+     Fechas en hora del centro de México (-06:00). Para quitarla: pausaEntregas: null, */
+  pausaEntregas: {
     fin: "2027-01-03T00:00:00-06:00",
-    avisoAntes: "Recibimos pedidos hasta el 24 de diciembre antes de las 4:00 PM. Reanudamos el 3 de enero.",
-    avisoDurante: "Por ahora no estamos tomando pedidos. Reanudamos el 3 de enero. ¡Felices fiestas!",
+    icono: "calendario",
+    titulo: "Sin entregas del 24 dic al 2 ene",
+    detalle: "Última entrega: 24 dic, 4 PM. Entregamos de nuevo desde el 3 de enero.",
   },
 
   horarios: [
