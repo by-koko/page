@@ -26,14 +26,14 @@ window.BYKOKO = {
   avisos: [
     {
       icono: "reloj",
-      titulo: "36 h de anticipación",
-      detalle: "Haz tu pedido con al menos 36 horas.",
-      portada: "Pedidos con mínimo 36 horas de anticipación",
+      titulo: "Pide con 36 h de anticipación",
+      detalle: "Así preparamos tu postre fresco y con calma.",
+      portada: "Recibimos pedidos con 36 horas de anticipación",
     },
     {
       icono: "anticipo",
-      titulo: "50% de anticipo",
-      detalle: "El resto se paga al recibir tu pedido.",
+      titulo: "Apártalo con el 50%",
+      detalle: "El resto lo pagas cuando recibes tu pedido.",
     },
   ],
 
@@ -41,10 +41,10 @@ window.BYKOKO = {
      Se muestra como un aviso más hasta la fecha "fin" y luego desaparece sola.
      Fechas en hora del centro de México (-06:00). Para quitarla: pausaEntregas: null, */
   pausaEntregas: {
-    fin: "2027-01-03T00:00:00-06:00",
+    fin: "2027-01-04T00:00:00-06:00",
     icono: "calendario",
-    titulo: "Sin entregas del 24 dic al 2 ene",
-    detalle: "Última entrega: 24 dic, 4 PM. Entregamos de nuevo desde el 3 de enero.",
+    titulo: "Última entrega: 24 de diciembre, 4 PM",
+    detalle: "Tomamos un respiro y volvemos a entregar el 4 de enero.",
   },
 
   horarios: [
@@ -52,8 +52,10 @@ window.BYKOKO = {
     { dias: "Sábado y Domingo", horas: "11:00 AM a 5:00 PM" },
   ],
 
-  // Tabla estándar de tamaños (aplica a pasteles y mostachón)
+  /* Tabla estándar de tamaños (aplica a pasteles y mostachón).
+     Redondos: diametroCm. Rectangulares (traste): largoCm y anchoCm. */
   tamanos: [
+    { nombre: "Individual", largoCm: 17, anchoCm: 7, personas: "1 a 2 personas" },
     { nombre: "Chico",      diametroCm: 21,   personas: "8 a 10 personas" },
     { nombre: "Mediano",    diametroCm: 24.5, personas: "14 a 16 personas" },
     { nombre: "Grande",     diametroCm: 27,   personas: "20 a 24 personas" },

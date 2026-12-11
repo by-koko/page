@@ -167,13 +167,10 @@ h1, h2, h3 { font-family: var(--serif-titulo); line-height: 1.15; margin: 0; }
   aspect-ratio: 1; display: flex; align-items: flex-end; justify-content: center;
   margin-bottom: 14px;
 }
-.tamano__circulo {
-  border-radius: 50%; display: grid; place-items: center;
-  background: var(--crema);
-  border: 3px dashed var(--rojo);
-  min-width: 46px; min-height: 46px;
-}
-.tamano__cm { font-family: var(--serif-titulo); font-weight: 800; color: var(--azul); font-size: clamp(13px, 1.8vw, 22px); }
+.tamano__forma { background: var(--crema); border: 3px dashed var(--rojo); }
+.tamano__forma--redonda { border-radius: 50%; }
+.tamano__forma--traste { border-radius: 10px; min-height: 18px; }
+.tamano__cm { margin: 2px 0 0; font-family: var(--serif-titulo); font-weight: 800; color: var(--rojo-oscuro); font-size: 17px; }
 .tamano__nombre { font-size: 22px; color: var(--azul); }
 .tamano__personas { margin: 2px 0 0; color: var(--tinta-suave); }
 
@@ -234,24 +231,36 @@ h1, h2, h3 { font-family: var(--serif-titulo); line-height: 1.15; margin: 0; }
 .cotizar__mensaje { margin: 4px 0 0; font-size: 18px; }
 .boton--ancho { width: 100%; justify-content: center; }
 
-/* Avisos clave arriba del cotizador */
+/* Avisos clave arriba del cotizador: panel suave y cercano */
+.claves-panel {
+  max-width: 760px; margin: 18px auto 0; text-align: center;
+  background: rgba(255,255,255,.07); border-radius: var(--radio);
+  padding: 20px 18px 22px;
+}
+.claves-panel__titulo {
+  margin: 0 0 14px; font-family: var(--serif-titulo); font-style: italic; font-weight: 500;
+  font-size: 19px; color: var(--crema);
+}
 .claves {
-  max-width: 760px; margin: 18px auto 0; padding: 0; list-style: none;
-  display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  margin: 0; padding: 0; list-style: none;
+  display: grid; gap: 18px; grid-auto-flow: column; grid-auto-columns: 1fr;
 }
-.clave {
-  display: flex; align-items: center; gap: 12px; text-align: left;
-  padding: 12px 14px; border-radius: 14px;
-  background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18);
-}
+.clave { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 0 6px; }
+.clave + .clave { border-left: 1px solid rgba(255,255,255,.15); }
 .clave__icono {
-  flex: none; width: 40px; height: 40px; border-radius: 50%;
-  display: grid; place-items: center; background: var(--rojo); color: var(--blanco);
+  width: 46px; height: 46px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--crema); color: var(--rojo);
 }
-.clave__icono svg { width: 22px; height: 22px; }
-.clave__texto { display: flex; flex-direction: column; line-height: 1.3; }
+.clave__icono svg { width: 24px; height: 24px; }
+.clave__texto { display: flex; flex-direction: column; gap: 2px; line-height: 1.35; }
 .clave__titulo { font-family: var(--serif-titulo); font-weight: 800; font-size: 16.5px; }
-.clave__detalle { font-size: 14px; opacity: .85; }
+.clave__detalle { font-size: 14.5px; opacity: .85; }
+@media (max-width: 640px) {
+  .claves { grid-auto-flow: row; gap: 14px; }
+  .clave { flex-direction: row; text-align: left; gap: 14px; padding: 0; }
+  .clave + .clave { border-left: 0; border-top: 1px solid rgba(255,255,255,.15); padding-top: 14px; }
+  .clave__icono { flex: none; }
+}
 
 /* ---------- Pie ---------- */
 .pie { background: var(--azul-oscuro); color: var(--blanco); padding: 56px 20px 24px; }
@@ -310,6 +319,7 @@ h1, h2, h3 { font-family: var(--serif-titulo); line-height: 1.15; margin: 0; }
   .horario__lista { font-size: 17px; }
   .seccion { padding: 56px 16px; }
   .tamanos { gap: 12px; }
+  .tamano__nombre { font-size: 19px; }
   .cotizar__tarjeta { padding: 28px 20px; }
   .pie { padding-bottom: 96px; }
   .pie__contenido { flex-direction: column; text-align: center; gap: 24px; }
@@ -329,7 +339,7 @@ h1, h2, h3 { font-family: var(--serif-titulo); line-height: 1.15; margin: 0; }
   .horario__lista { font-size: 16px; }
   .seccion { padding: 48px 16px; }
   .producto__cuerpo { padding: 18px 18px 20px; }
-  .tamanos { column-gap: 14px; }
+  .tamanos { grid-auto-flow: row; grid-template-columns: repeat(2, 1fr); gap: 28px 14px; }
   .tamano__nombre { font-size: 19px; }
   .tamano__personas { font-size: 14.5px; }
   .cotizar__tarjeta { padding: 24px 16px; border-width: 4px; }

@@ -60,14 +60,20 @@
     });
   });
 
+  /* ---------- Medidas ---------- */
+  function medida(t) {
+    return t.diametroCm ? t.diametroCm + " cm" : t.largoCm + " × " + t.anchoCm + " cm";
+  }
+  function ladoMayor(t) { return t.diametroCm || Math.max(t.largoCm, t.anchoCm); }
+
   /* ---------- Opciones de tamaño por producto ---------- */
   function opcionesDe(p) {
     if (p.usaTablaTamanos) {
       return D.tamanos.map(function (t) {
         return {
           titulo: t.nombre,
-          detalle: t.diametroCm + " cm · " + t.personas,
-          mensaje: "tamaño " + t.nombre + " (" + t.diametroCm + " cm, " + t.personas + ")",
+          detalle: medida(t) + " · " + t.personas,
+          mensaje: "tamaño " + t.nombre + " (" + medida(t) + ", " + t.personas + ")",
         };
       });
     }
@@ -182,7 +188,7 @@
         var ul = el("ul", "producto__tamanos");
         D.tamanos.forEach(function (t) {
           var li = el("li");
-          li.appendChild(el("span", "producto__tam", t.nombre + " · " + t.diametroCm + " cm"));
+          li.appendChild(el("span", "producto__tam", t.nombre + " · " + medida(t)));
           li.appendChild(el("span", "producto__pers", t.personas));
           ul.appendChild(li);
         });
@@ -233,16 +239,21 @@
   /* ---------- Guía visual de tamaños (círculos a escala) ---------- */
   var guia = one(".js-tamanos");
   if (guia) {
-    var max = Math.max.apply(null, D.tamanos.map(function (t) { return t.diametroCm; }));
+    var max = Math.max.apply(null, D.tamanos.map(ladoMayor));
     D.tamanos.forEach(function (t) {
       var item = el("div", "tamano");
       var zona = el("div", "tamano__zona");
-      var c = el("div", "tamano__circulo");
-      c.style.width = c.style.height = (t.diametroCm / max * 100) + "%";
-      c.appendChild(el("span", "tamano__cm", t.diametroCm + " cm"));
+      var c = el("div", "tamano__forma " + (t.diametroCm ? "tamano__forma--redonda" : "tamano__forma--traste"));
+      if (t.diametroCm) {
+        c.style.width = c.style.height = (t.diametroCm / max * 100) + "%";
+      } else {
+        c.style.width = (t.largoCm / max * 100) + "%";
+        c.style.height = (t.anchoCm / max * 100) + "%";
+      }
       zona.appendChild(c);
       item.appendChild(zona);
       item.appendChild(el("h3", "tamano__nombre", t.nombre));
+      item.appendChild(el("p", "tamano__cm", medida(t) + (t.diametroCm ? "" : " (traste)")));
       item.appendChild(el("p", "tamano__personas", t.personas));
       guia.appendChild(item);
     });
