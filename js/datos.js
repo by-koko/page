@@ -54,7 +54,6 @@ window.BYKOKO = {
 
   // Tabla estándar de tamaños (aplica a pasteles y mostachón)
   tamanos: [
-    { nombre: "Individual", diametroCm: 10.5, personas: "1 a 2 personas" },
     { nombre: "Chico",      diametroCm: 21,   personas: "8 a 10 personas" },
     { nombre: "Mediano",    diametroCm: 24.5, personas: "14 a 16 personas" },
     { nombre: "Grande",     diametroCm: 27,   personas: "20 a 24 personas" },

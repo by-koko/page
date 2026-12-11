@@ -160,7 +160,7 @@ h1, h2, h3 { font-family: var(--serif-titulo); line-height: 1.15; margin: 0; }
 /* ---------- Tamaños ---------- */
 .tamanos {
   display: grid; gap: 20px;
-  grid-template-columns: repeat(4, 1fr); align-items: end;
+  grid-auto-flow: column; grid-auto-columns: 1fr; align-items: end;
 }
 .tamano { text-align: center; }
 .tamano__zona {
@@ -312,7 +312,7 @@ h1, h2, h3 { font-family: var(--serif-titulo); line-height: 1.15; margin: 0; }
   .horario { padding: 22px 24px; text-align: center; }
   .horario__lista { font-size: 17px; }
   .seccion { padding: 56px 16px; }
-  .tamanos { grid-template-columns: repeat(2, 1fr); row-gap: 32px; }
+  .tamanos { gap: 12px; }
   .cotizar__tarjeta { padding: 28px 20px; }
   .pie { padding-bottom: 96px; }
   .pie__contenido { flex-direction: column; text-align: center; gap: 24px; }
