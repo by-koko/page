@@ -47,7 +47,7 @@
   - **Chico (21 cm):** 8 a 10 personas.
   - **Mediano (24.5 cm):** 14 a 16 personas.
   - **Grande (27 cm):** 20 a 24 personas.
-- La sección **Tamaños** muestra los diámetros como círculos dibujados a escala entre sí.
+- La sección **Tamaños** muestra los diámetros como círculos dibujados a escala entre sí No repite la nota de Galletas (esa información solo vive en su tarjeta del menú).
 - **Se eliminó el tamaño Individual (10.5 cm)** a petición de by koko; solo se manejan Chico, Mediano y Grande.
 - **Excepción para Galletas:** no usan la tabla de centímetros. Se venden en **una sola presentación, aún por confirmar**; en el sitio aparece como *"Presentación única"* (por confirmar) hasta que by koko la defina.
 - **Disponibilidad:** cada producto tiene la bandera `disponible: true/false`. Si es `false` se marca como *"Agotado temporalmente"* sin eliminarlo del catálogo y no se puede elegir en el cotizador.
