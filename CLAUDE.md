@@ -44,17 +44,19 @@
   3. Pastel de jengibre
   4. Galletas
 - **Tabla estándar de tamaños y porciones (aplica a pasteles y mostachón):**
+  - **Individual (traste rectangular de 17 × 7 cm):** 1 a 2 personas *(porciones por confirmar con by koko)*.
   - **Chico (21 cm):** 8 a 10 personas.
   - **Mediano (24.5 cm):** 14 a 16 personas.
   - **Grande (27 cm):** 20 a 24 personas.
-- La sección **Tamaños** muestra los diámetros como círculos dibujados a escala entre sí No repite la nota de Galletas (esa información solo vive en su tarjeta del menú).
-- **Se eliminó el tamaño Individual (10.5 cm)** a petición de by koko; solo se manejan Chico, Mediano y Grande.
+- La sección **Tamaños** dibuja todos los tamaños a escala entre sí: los redondos como círculos y el Individual como rectángulo (traste). No repite la nota de Galletas (esa información solo vive en su tarjeta del menú).
+- El Individual redondo de 10.5 cm se eliminó; **regresó como traste rectangular de 17 × 7 cm** (en `js/datos.js` usa `largoCm`/`anchoCm` en lugar de `diametroCm`).
 - **Excepción para Galletas:** no usan la tabla de centímetros. Se venden en **una sola presentación, aún por confirmar**; en el sitio aparece como *"Presentación única"* (por confirmar) hasta que by koko la defina.
 - **Disponibilidad:** cada producto tiene la bandera `disponible: true/false`. Si es `false` se marca como *"Agotado temporalmente"* sin eliminarlo del catálogo y no se puede elegir en el cotizador.
 
 ### Flujo de cotización y contacto
 - El **cotizador** permite elegir **postre** y **tamaño** (o presentación) y arma el mensaje de WhatsApp con una vista previa antes de enviarlo:
   - *"Hola, me gustaría cotizar un Pastel Red Velvet tamaño Chico (21 cm, 8 a 10 personas)."*
+  - *"Hola, me gustaría cotizar un Pastel Red Velvet tamaño Individual (17 × 7 cm, 1 a 2 personas)."*
   - *"Hola, me gustaría cotizar unas Galletas en presentación única."*
 - El botón **Cotizar** de cada producto del menú lleva al cotizador con ese postre ya seleccionado.
 - Todos los mensajes de WhatsApp empiezan con **"Hola, …"** (no "Hola by koko"). Mensaje general: *"Hola, me gustaría cotizar un pedido..."*.
@@ -62,12 +64,15 @@
 - Aún **no** se muestran precios (ver Pendientes).
 
 ### Avisos operativos (informativos)
-- Los avisos se muestran de forma **breve y visual**, no como párrafos largos ni franjas llamativas:
-  - **Portada:** solo una nota corta dentro del recuadro de horario: *"Pedidos con mínimo 36 horas de anticipación"*.
-  - **Cotizar:** tarjetas cortas con ícono arriba del formulario.
+- Los avisos se muestran de forma **breve, visual y con tono cálido/cercano** (nada de tono de reglamento, párrafos largos ni franjas llamativas):
+  - **Portada:** solo una nota corta dentro del recuadro de horario: *"Recibimos pedidos con 36 horas de anticipación"*.
+  - **Cotizar:** un panel suave titulado *"Para que tu pedido salga perfecto"* con tres puntos con ícono:
+    - *Pide con 36 h de anticipación* — Así preparamos tu postre fresco y con calma.
+    - *Apártalo con el 50%* — El resto lo pagas cuando recibes tu pedido.
+    - *Última entrega: 24 de diciembre, 4 PM* — Tomamos un respiro y volvemos a entregar el 4 de enero.
 - **Anticipación mínima:** pedidos con mínimo **36 horas** de anticipación.
 - **Anticipo:** se requiere un **50% de anticipo**; el resto se liquida en la entrega.
-- **Pausa de entregas de fin de año:** se siguen **recibiendo pedidos**, pero **no hay entregas del 24 de diciembre (después de las 4:00 PM) al 2 de enero**; las entregas se reanudan el **3 de enero de 2027**. El aviso desaparece solo al llegar el 3 de enero (`pausaEntregas.fin`).
+- **Pausa de entregas de fin de año:** se siguen **recibiendo pedidos**. La **última entrega es el 24 de diciembre a las 4:00 PM** y las entregas se reanudan el **4 de enero de 2027** (by koko cambió la fecha; antes era el 3). El aviso desaparece solo al llegar el 4 de enero (`pausaEntregas.fin`).
 - **Horarios de atención:** visibles en la portada y en el pie de página:
   - Lunes a Viernes: 10:00 AM a 6:00 PM
   - Sábado y Domingo: 11:00 AM a 5:00 PM
@@ -78,6 +83,7 @@
 
 - **Precios:** by koko enviará los precios. Se mostrarán **precios exactos por postre y tamaño** en el cotizador (agregar `precios` por producto en `js/datos.js`), junto con el cálculo del 50% de anticipo.
 - **Galletas:** confirmar el tipo de presentación.
+- **Individual:** confirmar cuántas personas alcanza el traste de 17 × 7 cm (se dejó "1 a 2 personas").
 - **Contenido real:** descripciones de los postres (las actuales son de ejemplo) y fotos de producto (`assets/`, campo `imagen`).
 
 ---
