@@ -26,8 +26,7 @@ window.BYKOKO = {
   avisos: [
     {
       icono: "reloj",
-      titulo: "Pide con 36 h de anticipación",
-      detalle: "Así preparamos tu postre fresco y con calma.",
+      titulo: "Recuerda realizar tus pedidos con 36 h de anticipación.",
       portada: "Recibimos pedidos con 36 horas de anticipación",
     },
     {
@@ -44,7 +43,7 @@ window.BYKOKO = {
     fin: "2027-01-04T00:00:00-06:00",
     icono: "calendario",
     titulo: "Última entrega: 24 de diciembre, 4 PM",
-    detalle: "Tomamos un respiro y volvemos a entregar el 4 de enero.",
+    detalle: "Entregamos de nuevo desde el 4 de enero.",
   },
 
   horarios: [

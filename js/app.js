@@ -73,7 +73,7 @@
         return {
           titulo: t.nombre,
           detalle: medida(t) + " · " + t.personas,
-          mensaje: "tamaño " + t.nombre + " (" + medida(t) + ", " + t.personas + ")",
+          mensaje: "tamaño " + t.nombre.toLowerCase(),
         };
       });
     }
@@ -253,7 +253,7 @@
       zona.appendChild(c);
       item.appendChild(zona);
       item.appendChild(el("h3", "tamano__nombre", t.nombre));
-      item.appendChild(el("p", "tamano__cm", medida(t) + (t.diametroCm ? "" : " (traste)")));
+      item.appendChild(el("p", "tamano__cm", medida(t)));
       item.appendChild(el("p", "tamano__personas", t.personas));
       guia.appendChild(item);
     });
