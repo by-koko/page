@@ -14,7 +14,7 @@
 - **Cliente final:** consulta el menú, revisa tamaños/porciones y solicita cotizaciones vía WhatsApp.
 - **Dueña / Admin:** gestiona el catálogo, precios y disponibilidad directamente desde los archivos de datos/código del repositorio.
 
-**Fuera de alcance (no construir):** backend o base de datos, panel administrativo con inicio de sesión en producción, carrito de compras transaccional, pasarela de pagos en línea, sistema automatizado de agenda/calendario, cálculo automático de precios y cupones de descuento.
+**Fuera de alcance (no construir):** backend o base de datos, panel administrativo con inicio de sesión en producción, carrito de compras transaccional (el carrito del cotizador solo arma el mensaje de WhatsApp, sin cobro), pasarela de pagos en línea, sistema automatizado de agenda/calendario, cálculo automático de precios y cupones de descuento.
 
 ---
 
@@ -54,13 +54,23 @@
 - **Disponibilidad:** cada producto tiene la bandera `disponible: true/false`. Si es `false` se marca como *"Agotado temporalmente"* sin eliminarlo del catálogo y no se puede elegir en el cotizador.
 
 ### Flujo de cotización y contacto
-- El **cotizador** permite elegir **postre** y **tamaño** (o presentación) y arma el mensaje de WhatsApp con una vista previa antes de enviarlo:
-  - *"Hola, me gustaría cotizar un Pastel Red Velvet tamaño chico."*
-  - **El mensaje no incluye medidas en cm ni porciones**, solo postre y nombre del tamaño (individual, chico, mediano, grande).
-  - *"Hola, me gustaría cotizar unas Galletas en presentación única."*
+- El **cotizador funciona como carrito** (sin pagos ni precios; solo arma el pedido para WhatsApp):
+  1. Elige postre → 2. elige tamaño (o presentación; si solo hay una se selecciona sola) → 3. elige cantidad con −/+ y toca **"Agregar al pedido"**.
+  - Se pueden agregar varios postres y tamaños. Si se agrega el mismo postre y tamaño otra vez, **se suman las cantidades** en la misma línea.
+  - **"Tu pedido"** lista cada línea con su contador −/+ y botón para eliminar; el − en cantidad 1 (ícono de bote) también la elimina. Hay opción **"Vaciar"** (con confirmación). Máximo 99 por línea.
+  - El pedido se guarda en el navegador del cliente (`localStorage`, clave `bykoko-pedido-v1`) para que no se pierda si va a WhatsApp y regresa.
+  - **No se muestra vista previa del mensaje**; el cliente lo ve al abrir WhatsApp.
+  - **"Enviar pedido por WhatsApp"** solo se activa con al menos un postre en el pedido.
+- Formato del mensaje (sin medidas en cm ni porciones):
+  ```
+  Hola, me gustaría cotizar el siguiente pedido:
+  • 2 × Mostachón de fresas (grande)
+  • 1 × Pastel Red Velvet (individual)
+  • 5 × Pastel de jengibre (grande)
+  ```
 - El botón **Cotizar** de cada producto del menú lleva al cotizador con ese postre ya seleccionado.
-- Todos los mensajes de WhatsApp empiezan con **"Hola, …"** (no "Hola by koko"). Mensaje general: *"Hola, me gustaría cotizar un pedido..."*.
-- Todos los enlaces usan `https://wa.me/522721385928?text=...`.
+- El **botón flotante de WhatsApp y el del pie** son para **dudas** (zonas de envío, etc.), no para cotizar: mensaje *"Hola, tengo una pregunta..."*.
+- Todos los mensajes empiezan con **"Hola, …"** (no "Hola by koko") y usan `https://wa.me/522721385928?text=...`.
 - Aún **no** se muestran precios (ver Pendientes).
 
 ### Avisos operativos (informativos)

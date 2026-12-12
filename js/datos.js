@@ -17,7 +17,7 @@ window.BYKOKO = {
   whatsapp: {
     numero: "522721385928",           // con lada de país (52) para wa.me
     numeroVisible: "272 138 5928",
-    mensaje: "Hola, me gustaría cotizar un pedido...",
+    mensaje: "Hola, tengo una pregunta...",  // botón flotante y pie: para dudas (las cotizaciones van por el cotizador)
   },
 
   /* Avisos clave: se muestran como tarjetas cortas arriba del cotizador.

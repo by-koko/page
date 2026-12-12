@@ -223,12 +223,64 @@ h1, h2, h3 { font-family: var(--serif-titulo); line-height: 1.15; margin: 0; }
 .opcion--off .opcion__caja { opacity: .55; }
 .opcion--off:hover .opcion__caja { border-color: var(--crema-2); }
 
-.cotizar__vista {
-  margin: 4px 0 20px; padding: 16px 18px; border-radius: 12px;
-  background: var(--blanco); border-left: 5px solid #25d366;
+/* Paso 3: cantidad + agregar */
+.cotizar__agregar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.contador {
+  display: inline-flex; align-items: center;
+  background: var(--blanco); border: 2px solid var(--crema-2); border-radius: 999px; padding: 4px;
 }
-.cotizar__vista-etiqueta { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--tinta-suave); }
-.cotizar__mensaje { margin: 4px 0 0; font-size: 18px; }
+.contador__btn {
+  width: 40px; height: 40px; border-radius: 50%; border: 0; cursor: pointer;
+  display: grid; place-items: center; padding: 0;
+  background: var(--crema); color: var(--azul);
+  font-family: var(--serif-titulo); font-weight: 800; font-size: 22px; line-height: 1;
+  transition: background .15s, color .15s;
+}
+.contador__btn svg { width: 18px; height: 18px; }
+.contador__btn:hover:not(:disabled) { background: var(--azul); color: var(--blanco); }
+.contador__btn:disabled { opacity: .35; cursor: not-allowed; }
+.contador__num { min-width: 42px; text-align: center; font-family: var(--serif-titulo); font-weight: 800; font-size: 20px; }
+.contador--chico .contador__btn { width: 34px; height: 34px; font-size: 19px; }
+.contador--chico .contador__num { min-width: 34px; font-size: 17px; }
+.boton--azul { background: var(--azul); color: var(--blanco); }
+.boton--azul:hover, .boton--azul:focus-visible { background: var(--azul-oscuro); transform: translateY(-2px); }
+.cotizar__aviso { margin: 10px 0 0; min-height: 1.4em; font-size: 15px; color: var(--azul); font-style: italic; }
+
+/* Tu pedido */
+.pedido {
+  margin: 4px 0 22px; padding: 18px; border-radius: 14px;
+  background: var(--blanco); border: 2px dashed var(--crema-2);
+}
+.pedido__cabecera { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.pedido__titulo { font-size: 21px; color: var(--azul); }
+.pedido__total { font-family: var(--serif); font-weight: 500; font-size: 16px; color: var(--tinta-suave); }
+.pedido__vaciar {
+  background: none; border: 0; padding: 4px 0; cursor: pointer;
+  font: inherit; font-size: 15px; color: var(--rojo-oscuro); text-decoration: underline;
+}
+.pedido__vacio { margin: 10px 0 0; color: var(--tinta-suave); font-size: 15.5px; }
+.pedido__lista { list-style: none; margin: 8px 0 0; padding: 0; }
+.linea {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 0; border-top: 1px solid var(--crema-2);
+}
+.linea:first-child { border-top: 0; }
+.linea__info { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
+.linea__nombre { font-weight: 600; }
+.linea__tam { font-size: 14px; color: var(--tinta-suave); }
+.linea__quitar {
+  width: 32px; height: 32px; border-radius: 50%; border: 0; cursor: pointer; flex: none;
+  background: none; color: var(--tinta-suave); font-size: 24px; line-height: 1; padding: 0;
+}
+.linea__quitar:hover { background: var(--crema); color: var(--rojo-oscuro); }
+@media (max-width: 480px) {
+  .cotizar__agregar .boton { flex: 1; justify-content: center; }
+  .pedido { padding: 14px; }
+  .linea { flex-wrap: wrap; row-gap: 8px; }
+  .linea__info { flex-basis: calc(100% - 44px); }
+  .linea .contador { order: 3; }
+  .linea__quitar { order: 2; }
+}
 .boton--ancho { width: 100%; justify-content: center; }
 
 /* Avisos clave arriba del cotizador: panel suave y cercano */
@@ -344,7 +396,6 @@ h1, h2, h3 { font-family: var(--serif-titulo); line-height: 1.15; margin: 0; }
   .tamano__personas { font-size: 14.5px; }
   .cotizar__tarjeta { padding: 24px 16px; border-width: 4px; }
   .cotizar__paso legend { font-size: 19px; }
-  .cotizar__mensaje { font-size: 16.5px; }
   .boton { padding: 13px 20px; font-size: 16px; }
   .pie__wa { font-size: 22px; }
 }

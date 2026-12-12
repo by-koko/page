@@ -72,27 +72,30 @@
       return D.tamanos.map(function (t) {
         return {
           titulo: t.nombre,
-          detalle: medida(t) + " · " + t.personas,
-          mensaje: "tamaño " + t.nombre.toLowerCase(),
+          detalle: medida(t) + " · " + t.personas
         };
       });
     }
     return (p.presentaciones || []).map(function (pr) {
       return {
         titulo: pr.nombre,
-        detalle: pr.detalle || "",
-        mensaje: "en " + pr.nombre.charAt(0).toLowerCase() + pr.nombre.slice(1),
+        detalle: pr.detalle || ""
       };
     });
   }
 
-  /* ---------- Cotizador ---------- */
+  /* ---------- Cotizador (carrito) ---------- */
   var form = one(".js-cotizador");
   var boxPostre = one(".js-opciones-postre");
   var boxTamano = one(".js-opciones-tamano");
-  var vista = one(".js-mensaje");
   var enviar = one(".js-enviar");
-  var sel = { producto: null, opcion: null };
+  var numCant = one(".js-cantidad");
+  var avisoAgregar = one(".js-aviso-agregar");
+  var lista = one(".js-lista");
+  var MAX = 99;
+  var sel = { producto: null, opcion: null, cantidad: 1 };
+  var pedido = []; // [{ producto, opcion, cantidad }]
+  var LS = "bykoko-pedido-v1";
 
   function radio(name, value, titulo, detalle, disabled, onChange) {
     var label = el("label", "opcion" + (disabled ? " opcion--off" : ""));
@@ -107,18 +110,97 @@
     return label;
   }
 
-  function actualizarMensaje() {
-    var p = sel.producto, o = sel.opcion;
-    var listo = !!(p && o);
-    var msg = "Hola, me gustaría cotizar";
-    if (p) msg += " " + (p.articulo ? p.articulo + " " : "") + p.nombre;
-    if (o) msg += " " + o.mensaje;
-    msg += (p && o) ? "." : "…";
-    vista.textContent = msg;
-    enviar.href = listo ? waLink(msg) : "#";
-    enviar.setAttribute("aria-disabled", listo ? "false" : "true");
-    enviar.classList.toggle("boton--apagado", !listo);
-    enviar.classList.toggle("boton--rojo", listo);
+  function sacudir(nodo) {
+    nodo.classList.remove("opciones--falta");
+    void nodo.offsetWidth;
+    nodo.classList.add("opciones--falta");
+  }
+
+  /* Guardar el pedido en este navegador (si no se puede, no pasa nada) */
+  function guardar() {
+    try {
+      localStorage.setItem(LS, JSON.stringify(pedido.map(function (l) {
+        return { p: l.producto.nombre, t: l.opcion.titulo, n: l.cantidad };
+      })));
+    } catch (e) {}
+  }
+  function cargar() {
+    try {
+      var datos = JSON.parse(localStorage.getItem(LS) || "[]");
+      datos.forEach(function (d) {
+        var p = D.productos.filter(function (x) { return x.nombre === d.p && x.disponible; })[0];
+        if (!p) return;
+        var o = opcionesDe(p).filter(function (x) { return x.titulo === d.t; })[0];
+        var n = Math.min(MAX, Math.max(1, parseInt(d.n, 10) || 1));
+        if (o) pedido.push({ producto: p, opcion: o, cantidad: n });
+      });
+    } catch (e) { pedido = []; }
+  }
+
+  function mensajePedido() {
+    var lineas = pedido.map(function (l) {
+      return "• " + l.cantidad + " × " + l.producto.nombre + " (" + l.opcion.titulo.toLowerCase() + ")";
+    });
+    return "Hola, me gustaría cotizar el siguiente pedido:\n" + lineas.join("\n");
+  }
+
+  function pintarPedido() {
+    lista.innerHTML = "";
+    var total = 0;
+    pedido.forEach(function (l, i) {
+      total += l.cantidad;
+      var li = el("li", "linea");
+      var info = el("div", "linea__info");
+      info.appendChild(el("span", "linea__nombre", l.producto.nombre));
+      info.appendChild(el("span", "linea__tam", l.opcion.titulo + (l.opcion.detalle ? " · " + l.opcion.detalle : "")));
+      li.appendChild(info);
+
+      var cont = el("div", "contador contador--chico");
+      cont.setAttribute("role", "group");
+      cont.setAttribute("aria-label", "Cantidad de " + l.producto.nombre + " " + l.opcion.titulo);
+      var menos = el("button", "contador__btn", l.cantidad === 1 ? "" : "−");
+      menos.type = "button";
+      if (l.cantidad === 1) {
+        menos.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
+        menos.setAttribute("aria-label", "Quitar del pedido");
+      } else {
+        menos.setAttribute("aria-label", "Quitar uno");
+      }
+      menos.addEventListener("click", function () {
+        if (l.cantidad > 1) l.cantidad--; else pedido.splice(i, 1);
+        cambio();
+      });
+      var mas = el("button", "contador__btn", "+");
+      mas.type = "button"; mas.setAttribute("aria-label", "Agregar uno"); mas.disabled = l.cantidad >= MAX;
+      mas.addEventListener("click", function () { if (l.cantidad < MAX) { l.cantidad++; cambio(); } });
+      cont.appendChild(menos);
+      cont.appendChild(el("output", "contador__num", String(l.cantidad)));
+      cont.appendChild(mas);
+      li.appendChild(cont);
+
+      var quitar = el("button", "linea__quitar", "×");
+      quitar.type = "button"; quitar.setAttribute("aria-label", "Eliminar " + l.producto.nombre + " " + l.opcion.titulo);
+      quitar.addEventListener("click", function () { pedido.splice(i, 1); cambio(); });
+      li.appendChild(quitar);
+      lista.appendChild(li);
+    });
+
+    var hay = pedido.length > 0;
+    one(".js-vacio").hidden = hay;
+    one(".js-vaciar").hidden = !hay;
+    one(".js-total").textContent = hay ? "(" + total + (total === 1 ? " postre)" : " postres)") : "";
+    enviar.href = hay ? waLink(mensajePedido()) : "#";
+    enviar.setAttribute("aria-disabled", hay ? "false" : "true");
+    enviar.classList.toggle("boton--apagado", !hay);
+    enviar.classList.toggle("boton--rojo", hay);
+  }
+
+  function cambio() { guardar(); pintarPedido(); }
+
+  function pintarCantidad() {
+    numCant.textContent = sel.cantidad;
+    one(".js-menos").disabled = sel.cantidad <= 1;
+    one(".js-mas").disabled = sel.cantidad >= MAX;
   }
 
   function pintarTamanos() {
@@ -126,20 +208,35 @@
     sel.opcion = null;
     var ops = opcionesDe(sel.producto);
     ops.forEach(function (o, i) {
-      boxTamano.appendChild(radio("tamano", i, o.titulo, o.detalle, false, function () {
-        sel.opcion = o; actualizarMensaje();
-      }));
+      boxTamano.appendChild(radio("tamano", i, o.titulo, o.detalle, false, function () { sel.opcion = o; }));
     });
     if (ops.length === 1) {
       boxTamano.querySelector("input").checked = true;
       sel.opcion = ops[0];
     }
-    actualizarMensaje();
   }
 
   function elegirProducto(i) {
     sel.producto = D.productos[i];
+    avisoAgregar.textContent = "";
     pintarTamanos();
+  }
+
+  function agregar() {
+    if (!sel.producto) { sacudir(boxPostre); return; }
+    if (!sel.opcion) { sacudir(boxTamano); return; }
+    var existe = pedido.filter(function (l) {
+      return l.producto === sel.producto && l.opcion.titulo === sel.opcion.titulo;
+    })[0];
+    if (existe) existe.cantidad = Math.min(MAX, existe.cantidad + sel.cantidad);
+    else pedido.push({ producto: sel.producto, opcion: sel.opcion, cantidad: sel.cantidad });
+    avisoAgregar.textContent = "Listo: " + sel.cantidad + " × " + sel.producto.nombre + " (" + sel.opcion.titulo.toLowerCase() + ") en tu pedido.";
+    // Reiniciar la selección para agregar otro postre
+    sel.producto = null; sel.opcion = null; sel.cantidad = 1;
+    all('.js-opciones-postre input').forEach(function (r) { r.checked = false; });
+    boxTamano.innerHTML = '<p class="opciones__vacio">Primero elige un postre.</p>';
+    pintarCantidad();
+    cambio();
   }
 
   if (form) {
@@ -149,17 +246,21 @@
         !p.disponible,
         function () { elegirProducto(i); }));
     });
-    form.addEventListener("submit", function (e) { e.preventDefault(); });
+    one(".js-menos").addEventListener("click", function () { if (sel.cantidad > 1) { sel.cantidad--; pintarCantidad(); } });
+    one(".js-mas").addEventListener("click", function () { if (sel.cantidad < MAX) { sel.cantidad++; pintarCantidad(); } });
+    form.addEventListener("submit", function (e) { e.preventDefault(); agregar(); });
+    one(".js-vaciar").addEventListener("click", function () {
+      if (window.confirm("¿Quieres vaciar tu pedido?")) { pedido = []; avisoAgregar.textContent = ""; cambio(); }
+    });
     enviar.addEventListener("click", function (e) {
       if (enviar.getAttribute("aria-disabled") === "true") {
         e.preventDefault();
-        var falta = !sel.producto ? boxPostre : boxTamano;
-        falta.classList.remove("opciones--falta");
-        void falta.offsetWidth;
-        falta.classList.add("opciones--falta");
+        sacudir(!sel.producto ? boxPostre : boxTamano);
       }
     });
-    actualizarMensaje();
+    cargar();
+    pintarCantidad();
+    pintarPedido();
   }
 
   /* ---------- Menú (tarjetas) ---------- */

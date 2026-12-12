@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,500&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/estilos.css?v=20261211d">
+  <link rel="stylesheet" href="css/estilos.css?v=20261212">
 </head>
 <body>
 
@@ -80,14 +80,31 @@
             </div>
           </fieldset>
 
-          <div class="cotizar__vista">
-            <span class="cotizar__vista-etiqueta">Tu mensaje</span>
-            <p class="cotizar__mensaje js-mensaje">Hola, me gustaría cotizar…</p>
-          </div>
+          <fieldset class="cotizar__paso">
+            <legend><span class="cotizar__num">3</span> ¿Cuántos?</legend>
+            <div class="cotizar__agregar">
+              <div class="contador" role="group" aria-label="Cantidad">
+                <button type="button" class="contador__btn js-menos" aria-label="Quitar uno">−</button>
+                <output class="contador__num js-cantidad" aria-live="polite">1</output>
+                <button type="button" class="contador__btn js-mas" aria-label="Agregar uno">+</button>
+              </div>
+              <button type="submit" class="boton boton--azul js-agregar">Agregar al pedido</button>
+            </div>
+            <p class="cotizar__aviso js-aviso-agregar" aria-live="polite"></p>
+          </fieldset>
+
+          <section class="pedido" aria-labelledby="titulo-pedido">
+            <div class="pedido__cabecera">
+              <h3 id="titulo-pedido" class="pedido__titulo">Tu pedido <span class="pedido__total js-total"></span></h3>
+              <button type="button" class="pedido__vaciar js-vaciar" hidden>Vaciar</button>
+            </div>
+            <p class="pedido__vacio js-vacio">Aún no agregas postres. Elige uno arriba y tócale a <strong>Agregar al pedido</strong>.</p>
+            <ul class="pedido__lista js-lista"></ul>
+          </section>
 
           <a class="boton boton--rojo boton--ancho js-enviar" href="#" target="_blank" rel="noopener" aria-disabled="true">
             <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icono-wa"/></svg>
-            Enviar por WhatsApp
+            Enviar pedido por WhatsApp
           </a>
         </form>
       </div>
@@ -110,7 +127,7 @@
     <p class="pie__legal">© <span class="js-anio"></span> by koko · Repostería artesanal</p>
   </footer>
 
-  <a class="wa-flotante js-wa" href="https://wa.me/522721385928" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <a class="wa-flotante js-wa" href="https://wa.me/522721385928" target="_blank" rel="noopener" aria-label="¿Tienes dudas? Escríbenos por WhatsApp" title="¿Tienes dudas? Escríbenos">
     <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icono-wa"/></svg>
   </a>
 
@@ -124,7 +141,7 @@
     </symbol>
   </svg>
 
-  <script src="js/datos.js?v=20261211d"></script>
-  <script src="js/app.js?v=20261211d"></script>
+  <script src="js/datos.js?v=20261212"></script>
+  <script src="js/app.js?v=20261212"></script>
 </body>
 </html>
