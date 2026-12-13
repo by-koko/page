@@ -75,7 +75,7 @@
 
 ### Avisos operativos (informativos)
 - Los avisos se muestran de forma **breve, visual y con tono cálido/cercano** (nada de tono de reglamento, párrafos largos ni franjas llamativas):
-  - **Portada:** solo una nota corta dentro del recuadro de horario: *"Recibimos pedidos con 36 horas de anticipación"*.
+  - **Portada:** solo dos píldoras cortas dentro del recuadro de horario: *"Recibimos pedidos con 36 horas de anticipación"* y *"📍 Solo en Orizaba, Ver."*.
   - **Cotizar:** un panel suave titulado *"Para que tu pedido salga perfecto"* con tres puntos con ícono:
     - *Recuerda realizar tus pedidos con 36 h de anticipación.*
     - *Apártalo con el 50%* — El resto lo pagas cuando recibes tu pedido.
@@ -83,6 +83,7 @@
 - **Anticipación mínima:** pedidos con mínimo **36 horas** de anticipación.
 - **Anticipo:** se requiere un **50% de anticipo**; el resto se liquida en la entrega.
 - **Pausa de entregas de fin de año:** se siguen **recibiendo pedidos**. La **última entrega es el 24 de diciembre a las 4:00 PM** y las entregas se reanudan el **4 de enero de 2027** (by koko cambió la fecha; antes era el 3). El aviso desaparece solo al llegar el 4 de enero (`pausaEntregas.fin`).
+- **Zona de servicio:** by koko atiende **exclusivamente en Orizaba, Veracruz** (no Córdoba, no Puebla ni otras ciudades). Se avisa de forma discreta con una píldora con ícono de ubicación en el recuadro de horario (*"Solo en Orizaba, Ver."*) y con *"Orizaba, Veracruz"* en el pie de página. Textos en `zona` de `js/datos.js`.
 - **Horarios de atención:** visibles en la portada y en el pie de página:
   - Lunes a Viernes: 10:00 AM a 6:00 PM
   - Sábado y Domingo: 11:00 AM a 5:00 PM

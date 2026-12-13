@@ -45,6 +45,12 @@
   all(".js-nota-portada").forEach(function (p) {
     if (notaPortada) p.textContent = notaPortada.portada; else p.hidden = true;
   });
+  all(".js-zona-portada").forEach(function (s) {
+    if (D.zona && D.zona.portada) s.textContent = D.zona.portada; else s.parentNode.hidden = true;
+  });
+  all(".js-zona-pie").forEach(function (s) {
+    if (D.zona && D.zona.pie) s.textContent = D.zona.pie; else s.parentNode.hidden = true;
+  });
 
   /* ---------- Textos generales ---------- */
   all(".js-wa").forEach(function (a) { a.href = waLink(); });

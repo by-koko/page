@@ -75,10 +75,14 @@ h1, h2, h3 { font-family: var(--serif-titulo); line-height: 1.15; margin: 0; }
 .horario__lista { list-style: none; margin: 0; padding: 0; font-size: 19px; }
 .horario__lista strong { font-weight: 600; }
 
+.horario__notas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .horario__nota {
-  display: inline-block; margin: 14px 0 0; padding: 6px 14px; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 6px; margin: 0; padding: 6px 14px; border-radius: 999px;
   background: rgba(255,255,255,.16); font-size: 15px; font-style: italic;
 }
+.horario__nota--lugar { font-style: normal; font-weight: 600; }
+.horario__nota svg, .pie__lugar svg { width: 16px; height: 16px; flex: none; }
+.pie__lugar { display: flex; align-items: center; gap: 6px; margin: 8px 0 0; opacity: .9; }
 
 /* ---------- Secciones ---------- */
 .seccion { padding: 72px 20px; background: var(--blanco); }
@@ -375,6 +379,8 @@ h1, h2, h3 { font-family: var(--serif-titulo); line-height: 1.15; margin: 0; }
   .cotizar__tarjeta { padding: 28px 20px; }
   .pie { padding-bottom: 96px; }
   .pie__contenido { flex-direction: column; text-align: center; gap: 24px; }
+  .pie__lugar { justify-content: center; }
+  .horario__notas { justify-content: center; }
   .pie__logo { width: 120px; }
   .wa-flotante { width: 54px; height: 54px; right: 16px; bottom: 16px; }
   .subir { width: 46px; height: 46px; right: 20px; bottom: 82px; }

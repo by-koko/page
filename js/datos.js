@@ -20,6 +20,12 @@ window.BYKOKO = {
     mensaje: "Hola, tengo una pregunta...",  // botón flotante y pie: para dudas (las cotizaciones van por el cotizador)
   },
 
+  // Zona de servicio: by koko atiende exclusivamente en Orizaba.
+  zona: {
+    portada: "Solo en Orizaba, Ver.",   // píldora dentro del recuadro de horario
+    pie: "Orizaba, Veracruz",           // pie de página
+  },
+
   /* Avisos clave: se muestran como tarjetas cortas arriba del cotizador.
      "icono" puede ser: reloj, anticipo, calendario.
      El primero también aparece como nota breve en la portada ("portada"). */
