@@ -287,6 +287,23 @@ h1, h2, h3 { font-family: var(--serif-titulo); line-height: 1.15; margin: 0; }
 }
 .boton--ancho { width: 100%; justify-content: center; }
 
+/* Nombre del cliente (obligatorio) */
+.cotizar__nombre { margin: 0 0 18px; }
+.cotizar__nombre-etiqueta {
+  display: block; margin-bottom: 8px;
+  font-family: var(--serif-titulo); font-weight: 800; font-size: 19px; color: var(--azul);
+}
+.cotizar__requerido { font-family: var(--serif); font-weight: 400; font-size: 14px; color: var(--tinta-suave); }
+.cotizar__nombre-campo {
+  width: 100%; padding: 13px 16px; border-radius: 12px;
+  border: 2px solid var(--crema-2); background: var(--blanco); color: var(--tinta);
+  font: inherit; font-size: 17px;
+}
+.cotizar__nombre-campo::placeholder { color: #9a9cad; }
+.cotizar__nombre-campo:focus { outline: none; border-color: var(--azul); }
+.cotizar__nombre-campo[aria-invalid="true"] { border-color: var(--rojo); }
+.cotizar__error { margin: 6px 0 0; min-height: 1.2em; font-size: 14.5px; color: var(--rojo-oscuro); }
+
 /* Avisos clave arriba del cotizador: panel suave y cercano */
 .claves-panel {
   max-width: 760px; margin: 18px auto 0; text-align: center;

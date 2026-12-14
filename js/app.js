@@ -102,6 +102,10 @@
   var sel = { producto: null, opcion: null, cantidad: 1 };
   var pedido = []; // [{ producto, opcion, cantidad }]
   var LS = "bykoko-pedido-v1";
+  var LS_NOMBRE = "bykoko-nombre-v1";
+  var campoNombre = one(".js-nombre");
+  var errorNombre = one(".js-nombre-error");
+  function nombre() { return campoNombre ? campoNombre.value.replace(/\s+/g, " ").trim() : ""; }
 
   function radio(name, value, titulo, detalle, disabled, onChange) {
     var label = el("label", "opcion" + (disabled ? " opcion--off" : ""));
@@ -147,7 +151,7 @@
     var lineas = pedido.map(function (l) {
       return "• " + l.cantidad + " × " + l.producto.nombre + " (" + l.opcion.titulo.toLowerCase() + ")";
     });
-    return "Hola, me gustaría cotizar el siguiente pedido:\n" + lineas.join("\n");
+    return "Hola, soy " + nombre() + ". Me gustaría cotizar el siguiente pedido:\n" + lineas.join("\n");
   }
 
   function pintarPedido() {
@@ -195,10 +199,16 @@
     one(".js-vacio").hidden = hay;
     one(".js-vaciar").hidden = !hay;
     one(".js-total").textContent = hay ? "(" + total + (total === 1 ? " postre)" : " postres)") : "";
-    enviar.href = hay ? waLink(mensajePedido()) : "#";
-    enviar.setAttribute("aria-disabled", hay ? "false" : "true");
-    enviar.classList.toggle("boton--apagado", !hay);
-    enviar.classList.toggle("boton--rojo", hay);
+    actualizarEnviar();
+  }
+
+  // El envío requiere al menos un postre y el nombre del cliente
+  function actualizarEnviar() {
+    var listo = pedido.length > 0 && nombre().length >= 2;
+    enviar.href = listo ? waLink(mensajePedido()) : "#";
+    enviar.setAttribute("aria-disabled", listo ? "false" : "true");
+    enviar.classList.toggle("boton--apagado", !listo);
+    enviar.classList.toggle("boton--rojo", listo);
   }
 
   function cambio() { guardar(); pintarPedido(); }
@@ -261,8 +271,24 @@
     enviar.addEventListener("click", function (e) {
       if (enviar.getAttribute("aria-disabled") === "true") {
         e.preventDefault();
-        sacudir(!sel.producto ? boxPostre : boxTamano);
+        if (!pedido.length) {
+          sacudir(!sel.producto ? boxPostre : boxTamano);
+        } else {
+          errorNombre.textContent = "Escribe tu nombre para enviar tu pedido.";
+          campoNombre.setAttribute("aria-invalid", "true");
+          campoNombre.focus();
+        }
       }
+    });
+    try { campoNombre.value = localStorage.getItem(LS_NOMBRE) || ""; } catch (e) {}
+    campoNombre.addEventListener("input", function () {
+      if (nombre().length >= 2) { errorNombre.textContent = ""; campoNombre.removeAttribute("aria-invalid"); }
+      try { localStorage.setItem(LS_NOMBRE, nombre()); } catch (e) {}
+      actualizarEnviar();
+    });
+    // Enter en el nombre no debe "agregar al pedido": intenta enviar
+    campoNombre.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); enviar.click(); }
     });
     cargar();
     pintarCantidad();
