@@ -293,7 +293,6 @@ h1, h2, h3 { font-family: var(--serif-titulo); line-height: 1.15; margin: 0; }
   display: block; margin-bottom: 8px;
   font-family: var(--serif-titulo); font-weight: 800; font-size: 19px; color: var(--azul);
 }
-.cotizar__requerido { font-family: var(--serif); font-weight: 400; font-size: 14px; color: var(--tinta-suave); }
 .cotizar__nombre-campo {
   width: 100%; padding: 13px 16px; border-radius: 12px;
   border: 2px solid var(--crema-2); background: var(--blanco); color: var(--tinta);

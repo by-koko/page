@@ -60,7 +60,7 @@
   - **"Tu pedido"** lista cada línea con su contador −/+ y botón para eliminar; el − en cantidad 1 (ícono de bote) también la elimina. Hay opción **"Vaciar"** (con confirmación). Máximo 99 por línea.
   - El pedido se guarda en el navegador del cliente (`localStorage`, clave `bykoko-pedido-v1`) para que no se pierda si va a WhatsApp y regresa.
   - **No se muestra vista previa del mensaje**; el cliente lo ve al abrir WhatsApp.
-  - **Nombre obligatorio:** antes del botón de envío hay un campo *"Tu nombre (obligatorio)"*. Sin nombre (mínimo 2 letras) no se puede enviar; al intentarlo aparece *"Escribe tu nombre para enviar tu pedido."* y se enfoca el campo. El nombre se recuerda en el navegador (`bykoko-nombre-v1`).
+  - **Nombre obligatorio:** antes del botón de envío hay un campo *"Tu nombre"* (sin la palabra "obligatorio"; el bloqueo del botón y el mensaje de error ya lo indican). Sin nombre (mínimo 2 letras) no se puede enviar; al intentarlo aparece *"Escribe tu nombre para enviar tu pedido."* y se enfoca el campo. El nombre se recuerda en el navegador (`bykoko-nombre-v1`).
   - **"Enviar pedido por WhatsApp"** solo se activa con al menos un postre en el pedido **y** el nombre escrito.
 - Formato del mensaje (sin medidas en cm ni porciones):
   ```

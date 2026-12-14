@@ -18,9 +18,9 @@ Todo el contenido vive en **`js/datos.js`**: productos, disponibilidad, tamaños
 GitHub Pages deja que los navegadores guarden los archivos hasta ~10 minutos. Para que los celulares bajen la versión nueva, `index.html` carga los archivos con `?v=AAAAMMDD`:
 
 ```html
-<link rel="stylesheet" href="css/estilos.css?v=20261214">
-<script src="js/datos.js?v=20261214"></script>
-<script src="js/app.js?v=20261214"></script>
+<link rel="stylesheet" href="css/estilos.css?v=20261214b">
+<script src="js/datos.js?v=20261214b"></script>
+<script src="js/app.js?v=20261214b"></script>
 ```
 
 **Cada vez que cambies `css/`, `js/app.js` o `js/datos.js`, cambia ese número** (por ejemplo a la fecha del día) en las tres líneas.
