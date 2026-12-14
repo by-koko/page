@@ -50,7 +50,7 @@
   - **Grande (27 cm):** 20 a 24 personas.
 - La sección **Tamaños** dibuja todos los tamaños a escala entre sí: los redondos como círculos y el Individual como rectángulo, con la etiqueta "17 × 7 cm" (sin la palabra "traste"). No repite la nota de Galletas (esa información solo vive en su tarjeta del menú).
 - El Individual redondo de 10.5 cm se eliminó; **regresó como traste rectangular de 17 × 7 cm** (en `js/datos.js` usa `largoCm`/`anchoCm` en lugar de `diametroCm`).
-- **Excepción para Galletas:** no usan la tabla de centímetros. Se venden en **una sola presentación, aún por confirmar**; en el sitio aparece como *"Presentación única"* (por confirmar) hasta que by koko la defina.
+- **Excepción para Galletas:** no usan la tabla de centímetros. Se venden en **una sola presentación: caja de 8 galletas de sabores surtidos**. Los sabores **no se eligen**, van variados y le tocan al cliente al azar. En el cotizador aparece como *"Caja de 8 · Sabores surtidos"* y en el mensaje como *"• 2 × Galletas (caja de 8)"*.
 - **Disponibilidad:** cada producto tiene la bandera `disponible: true/false`. Si es `false` se marca como *"Agotado temporalmente"* sin eliminarlo del catálogo y no se puede elegir en el cotizador.
 
 ### Flujo de cotización y contacto
@@ -93,7 +93,6 @@
 ## Pendientes
 
 - **Precios:** by koko enviará los precios. Se mostrarán **precios exactos por postre y tamaño** en el cotizador (agregar `precios` por producto en `js/datos.js`), junto con el cálculo del 50% de anticipo.
-- **Galletas:** confirmar el tipo de presentación.
 - **Individual:** confirmar cuántas personas alcanza el traste de 17 × 7 cm (se dejó "1 a 2 personas").
 - **Contenido real:** descripciones de los postres (las actuales son de ejemplo) y fotos de producto (`assets/`, campo `imagen`).
 
