@@ -22,7 +22,7 @@ window.BYKOKO = {
 
   // Zona de servicio: by koko atiende exclusivamente en Orizaba.
   zona: {
-    portada: "Solo en Orizaba, Ver.",   // píldora dentro del recuadro de horario
+    portada: "Orizaba, Ver.",   // píldora dentro del recuadro de horario
     pie: "Orizaba, Veracruz",           // pie de página
   },
 
@@ -61,7 +61,7 @@ window.BYKOKO = {
      Redondos: diametroCm. Rectangulares (traste): largoCm y anchoCm. */
   tamanos: [
     { nombre: "Individual", largoCm: 17, anchoCm: 7, personas: "1 a 2 personas" },
-    { nombre: "Chico",      diametroCm: 21,   personas: "8 a 10 personas" },
+    { nombre: "Chico",      diametroCm: 20,   personas: "8 a 10 personas" },
     { nombre: "Mediano",    diametroCm: 24.5, personas: "14 a 16 personas" },
     { nombre: "Grande",     diametroCm: 27,   personas: "20 a 24 personas" },
   ],
