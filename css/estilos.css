@@ -143,7 +143,7 @@ h1, h2, h3 { font-family: var(--serif-titulo); line-height: 1.15; margin: 0; }
 .producto__pers { color: var(--tinta-suave); text-align: right; }
 .producto__nota {
   margin: 0 0 20px; padding: 12px 14px; border-radius: 10px;
-  background: var(--crema); color: var(--azul); font-style: italic; font-size: 15px;
+  background: var(--crema); color: var(--azul); font-size: 15px;
 }
 .producto .boton { margin-top: auto; align-self: flex-start; }
 

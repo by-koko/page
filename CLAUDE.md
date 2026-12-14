@@ -50,7 +50,7 @@
   - **Grande (27 cm):** 20 a 24 personas.
 - La sección **Tamaños** dibuja todos los tamaños a escala entre sí: los redondos como círculos y el Individual como rectángulo, con la etiqueta "17 × 7 cm" (sin la palabra "traste"). No repite la nota de Galletas (esa información solo vive en su tarjeta del menú).
 - El Individual redondo de 10.5 cm se eliminó; **regresó como traste rectangular de 17 × 7 cm** (en `js/datos.js` usa `largoCm`/`anchoCm` en lugar de `diametroCm`).
-- **Excepción para Galletas:** no usan la tabla de centímetros. Se venden en **una sola presentación: caja de 8 galletas de sabores surtidos**. Los sabores **no se eligen**, van variados y le tocan al cliente al azar. En el cotizador aparece como *"Caja de 8 · Sabores surtidos"* y en el mensaje como *"• 2 × Galletas (caja de 8)"*.
+- **Excepción para Galletas:** no usan la tabla de centímetros. Se venden en **una sola presentación: caja de 8 galletas de sabores surtidos**. Los sabores **no se eligen**, van variados y le tocan al cliente al azar. En la tarjeta del menú dice *"8 galletas de sabores variados"* (sin cursiva) y en el cotizador *"Caja de 8 · Sabores variados"* y en el mensaje como *"• 2 × Galletas (caja de 8)"*.
 - **Disponibilidad:** cada producto tiene la bandera `disponible: true/false`. Si es `false` se marca como *"Agotado temporalmente"* sin eliminarlo del catálogo y no se puede elegir en el cotizador.
 
 ### Flujo de cotización y contacto

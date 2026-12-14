@@ -102,9 +102,9 @@ window.BYKOKO = {
       usaTablaTamanos: false,
       // Presentación única: caja de 8 galletas surtidas (los sabores no se eligen).
       presentaciones: [
-        { nombre: "Caja de 8", detalle: "Sabores surtidos" },
+        { nombre: "Caja de 8", detalle: "Sabores variados" },
       ],
-      notaTamanos: "Caja con 8 galletas de sabores surtidos. Los sabores van variados y no se pueden elegir: ¡te tocan de sorpresa!",
+      notaTamanos: "8 galletas de sabores variados",
     },
   ],
 };
