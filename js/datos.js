@@ -46,10 +46,26 @@ window.BYKOKO = {
      Se muestra como un aviso más hasta la fecha "fin" y luego desaparece sola.
      Fechas en hora del centro de México (-06:00). Para quitarla: pausaEntregas: null, */
   pausaEntregas: {
-    fin: "2027-01-04T00:00:00-06:00",
-    icono: "calendario",
+    fin: "2026-12-24T16:00:00-06:00",
+    icono: "entrega",
     titulo: "Última entrega: 24 de diciembre, 4 PM",
-    detalle: "Entregamos de nuevo desde el 4 de enero.",
+  },
+
+  /* Cierre de PEDIDOS (temporada). Fecha en hora del centro de México (-06:00).
+     - Antes de "inicio": tarjeta de anuncio en la portada y aviso en el cotizador.
+     - Desde "inicio": el cotizador se reemplaza por el mensaje "cerrado" y se quitan
+       los enlaces de WhatsApp (bola flotante y pie). Dura hasta nuevo aviso.
+     Para volver a recibir pedidos: cierrePedidos: null,                          */
+  cierrePedidos: {
+    inicio: "2026-12-23T09:00:00-06:00",
+    anuncio: {
+      titulo: "Último día para pedidos: 23 de diciembre, 9 AM",
+      detalle: "Después pausamos pedidos hasta nuevo aviso.",
+    },
+    cerrado: {
+      titulo: "Por ahora no estamos recibiendo pedidos",
+      detalle: "Reanudaremos pedidos hasta nuevo aviso. ¡Gracias por tu cariño esta temporada!",
+    },
   },
 
   horarios: [

@@ -30,6 +30,7 @@ body {
 img { max-width: 100%; display: block; }
 a { color: inherit; }
 h1, h2, h3 { font-family: var(--serif-titulo); line-height: 1.15; margin: 0; }
+[hidden] { display: none !important; }
 
 
 /* ---------- Portada ---------- */
@@ -50,6 +51,33 @@ h1, h2, h3 { font-family: var(--serif-titulo); line-height: 1.15; margin: 0; }
   gap: 48px; align-items: center;
 }
 .portada__logo { width: 100%; height: auto; }
+
+/* Anuncio de temporada (cierre de pedidos): tarjeta suave */
+.anuncio {
+  display: flex; align-items: center; gap: 14px; text-align: left;
+  max-width: 480px; margin: 0 auto 28px; padding: 14px 18px;
+  background: var(--blanco); border-radius: 14px;
+  border: 2px dashed rgba(228, 35, 58, .45);
+  box-shadow: 0 6px 18px rgba(21, 38, 106, .08);
+  color: var(--tinta);
+}
+.anuncio__icono {
+  flex: none; width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--rojo); color: var(--blanco);
+}
+.anuncio__icono svg { width: 22px; height: 22px; }
+.anuncio__texto { display: flex; flex-direction: column; gap: 2px; line-height: 1.35; }
+.anuncio__titulo { font-family: var(--serif-titulo); font-weight: 800; font-size: 17px; color: var(--azul); }
+.anuncio__detalle { font-size: 15px; color: var(--tinta-suave); }
+.anuncio--cerrado {
+  max-width: 640px; margin: 24px auto 0; padding: 26px 26px;
+  background: var(--crema); border: 0; flex-direction: column; text-align: center; gap: 12px;
+}
+.anuncio--cerrado .anuncio__icono { width: 56px; height: 56px; }
+.anuncio--cerrado .anuncio__icono svg { width: 28px; height: 28px; }
+.anuncio--cerrado .anuncio__titulo { font-size: 22px; }
+.anuncio--cerrado .anuncio__detalle { font-size: 16.5px; }
+
 .circulos { display: flex; flex-wrap: wrap; gap: 22px; justify-content: center; }
 .circulo {
   width: 140px; height: 140px; border-radius: 50%;

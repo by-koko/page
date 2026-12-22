@@ -23,8 +23,42 @@
     reloj: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     anticipo: '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M9 15l6-6"/><circle cx="9.5" cy="9.5" r=".6"/><circle cx="14.5" cy="14.5" r=".6"/>',
     calendario: '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+    entrega: '<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',
   };
+  function icono(nombre) {
+    return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + (ICONOS[nombre] || ICONOS.reloj) + "</svg>";
+  }
+
+  /* ---------- Cierre de pedidos (temporada) ---------- */
+  var C = D.cierrePedidos;
+  var cerrado = !!(C && Date.now() >= Date.parse(C.inicio));
+  var anuncio = C ? (cerrado ? C.cerrado : C.anuncio) : null;
+
+  function tarjetaAnuncio(nodo, a) {
+    nodo.innerHTML = "";
+    var ic = el("span", "anuncio__icono");
+    ic.innerHTML = icono("calendario");
+    nodo.appendChild(ic);
+    var tx = el("span", "anuncio__texto");
+    tx.appendChild(el("strong", "anuncio__titulo", a.titulo));
+    if (a.detalle) tx.appendChild(el("span", "anuncio__detalle", a.detalle));
+    nodo.appendChild(tx);
+    nodo.hidden = false;
+  }
+  if (anuncio) all(".js-anuncio").forEach(function (n) { tarjetaAnuncio(n, anuncio); });
+
+  if (cerrado) {
+    tarjetaAnuncio(one(".js-cerrado"), C.cerrado);
+    all(".js-abierto").forEach(function (n) { n.hidden = true; });
+    all(".wa-flotante, .pie__wa").forEach(function (n) { n.remove(); });
+  } else if (C) {
+    // Si la página queda abierta, se recarga sola a la hora del cierre
+    var falta = Date.parse(C.inicio) - Date.now();
+    if (falta > 0 && falta < 2147483647) setTimeout(function () { location.reload(); }, falta + 1000);
+  }
+
   var avisos = (D.avisos || []).slice();
+  if (C && !cerrado) avisos.unshift({ icono: "calendario", titulo: C.anuncio.titulo, detalle: C.anuncio.detalle });
   if (D.pausaEntregas && Date.now() < Date.parse(D.pausaEntregas.fin)) avisos.push(D.pausaEntregas);
 
   var claves = one(".js-claves");
@@ -32,7 +66,7 @@
     avisos.forEach(function (a) {
       var li = el("li", "clave");
       var ic = el("span", "clave__icono");
-      ic.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + (ICONOS[a.icono] || ICONOS.reloj) + "</svg>";
+      ic.innerHTML = icono(a.icono);
       li.appendChild(ic);
       var tx = el("span", "clave__texto");
       tx.appendChild(el("strong", "clave__titulo", a.titulo));
@@ -332,6 +366,8 @@
 
       if (!p.disponible) {
         cuerpo.appendChild(el("span", "boton boton--apagado boton--chico", "Agotado temporalmente"));
+      } else if (cerrado) {
+        cuerpo.appendChild(el("span", "boton boton--apagado boton--chico", "Pedidos en pausa"));
       } else {
         var btn = el("a", "boton boton--rojo boton--chico", "Cotizar");
         btn.href = "#cotizar";

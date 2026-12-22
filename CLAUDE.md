@@ -80,10 +80,16 @@
   - **Cotizar:** un panel suave titulado *"Para que tu pedido salga perfecto"* con tres puntos con ícono:
     - *Recuerda realizar tus pedidos con 36 h de anticipación.*
     - *Apártalo con el 50%* — El resto lo pagas cuando recibes tu pedido.
-    - *Última entrega: 24 de diciembre, 4 PM* — Entregamos de nuevo desde el 4 de enero.
+    - *Último día para pedidos: 23 de diciembre, 9 AM* — Después pausamos pedidos hasta nuevo aviso. *(solo antes del cierre)*
+    - *Última entrega: 24 de diciembre, 4 PM* (sin fecha de regreso, para no contradecir el "hasta nuevo aviso").
 - **Anticipación mínima:** pedidos con mínimo **36 horas** de anticipación.
 - **Anticipo:** se requiere un **50% de anticipo**; el resto se liquida en la entrega.
-- **Pausa de entregas de fin de año:** se siguen **recibiendo pedidos**. La **última entrega es el 24 de diciembre a las 4:00 PM** y las entregas se reanudan el **4 de enero de 2027** (by koko cambió la fecha; antes era el 3). El aviso desaparece solo al llegar el 4 de enero (`pausaEntregas.fin`).
+- **Última entrega del año:** **24 de diciembre a las 4:00 PM** (`pausaEntregas`; el aviso desaparece solo a esa hora). Ya no se anuncia fecha de reanudación de entregas.
+- **Cierre de pedidos (programado, `cierrePedidos` en `js/datos.js`):**
+  - **Antes del 23 de diciembre de 2026, 9:00 AM:** tarjeta suave con ícono de calendario en la portada, arriba de los círculos: *"Último día para pedidos: 23 de diciembre, 9 AM · Después pausamos pedidos hasta nuevo aviso."* El mismo aviso encabeza el panel del cotizador.
+  - **Desde el 23 de diciembre, 9:00 AM y hasta nuevo aviso:** la tarjeta de portada y la sección Cotizar muestran *"Por ahora no estamos recibiendo pedidos · Reanudaremos pedidos hasta nuevo aviso. ¡Gracias por tu cariño esta temporada!"*. El cotizador y su panel de avisos se ocultan, los botones del menú dicen *"Pedidos en pausa"* y **se quitan la bola flotante de WhatsApp y el WhatsApp del pie de página**.
+  - Si alguien tiene la página abierta, se recarga sola a la hora del cierre.
+  - **Para reabrir pedidos:** poner `cierrePedidos: null` en `js/datos.js` (y cambiar el `?v=`).
 - **Zona de servicio:** by koko atiende **exclusivamente en Orizaba, Veracruz** (no Córdoba, no Puebla ni otras ciudades). Se avisa de forma discreta con una píldora con ícono de ubicación en el recuadro de horario (*"Orizaba, Ver."*; **sin "Solo en"**, by koko lo sintió agresivo) y con *"Orizaba, Veracruz"* en el pie de página. Textos en `zona` de `js/datos.js`.
 - **Horarios de atención:** visibles en la portada y en el pie de página:
   - Lunes a Viernes: 10:00 AM a 6:00 PM
@@ -93,6 +99,7 @@
 
 ## Pendientes
 
+- **Reabrir pedidos:** cuando by koko avise, quitar el cierre (`cierrePedidos: null`).
 - **Precios:** by koko enviará los precios. Se mostrarán **precios exactos por postre y tamaño** en el cotizador (agregar `precios` por producto en `js/datos.js`), junto con el cálculo del 50% de anticipo.
 - **Individual:** confirmar cuántas personas alcanza el traste de 17 × 7 cm (se dejó "1 a 2 personas").
 - **Contenido real:** descripciones de los postres (las actuales son de ejemplo) y fotos de producto (`assets/`, campo `imagen`).

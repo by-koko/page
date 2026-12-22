@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,500&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/estilos.css?v=20261216b">
+  <link rel="stylesheet" href="css/estilos.css?v=20261221">
 </head>
 <body>
 
@@ -24,6 +24,7 @@
       <div class="portada__papel">
         <img class="portada__logo" src="assets/logo.png" alt="by koko" width="720" height="626">
         <div class="portada__texto">
+          <p class="anuncio js-anuncio" role="status" hidden></p>
           <nav class="circulos" aria-label="Accesos rápidos">
             <a class="circulo" href="#menu">Menú</a>
             <a class="circulo" href="#tamanos">Tamaños</a>
@@ -68,11 +69,12 @@
     <section id="cotizar" class="seccion seccion--azul">
       <div class="seccion__contenido cotizar">
         <h2 class="seccion__titulo">Cotizar</h2>
-        <div class="claves-panel">
+        <p class="anuncio anuncio--cerrado js-cerrado" role="status" hidden></p>
+        <div class="claves-panel js-abierto">
           <p class="claves-panel__titulo">Para que tu pedido salga perfecto</p>
           <ul class="claves js-claves"></ul>
         </div>
-        <form class="cotizar__tarjeta js-cotizador" novalidate>
+        <form class="cotizar__tarjeta js-cotizador js-abierto" novalidate>
 
           <fieldset class="cotizar__paso">
             <legend><span class="cotizar__num">1</span> Elige tu postre</legend>
@@ -162,7 +164,7 @@
     </symbol>
   </svg>
 
-  <script src="js/datos.js?v=20261216b"></script>
-  <script src="js/app.js?v=20261216b"></script>
+  <script src="js/datos.js?v=20261221"></script>
+  <script src="js/app.js?v=20261221"></script>
 </body>
 </html>
